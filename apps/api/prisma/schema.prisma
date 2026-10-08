@@ -1,0 +1,357 @@
+// SpaceK — schema. Documentado em docs/02-modelo-de-dados.md.
+// Tabelas snake_case plural, campos camelCase com @map, todo instante em UTC.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------- enums
+
+enum LaunchStatus {
+  go              // LL2 1
+  tbd             // LL2 2
+  tbc             // LL2 8
+  hold            // LL2 5
+  in_flight       // LL2 6
+  success         // LL2 3
+  failure         // LL2 4
+  partial_failure // LL2 7
+}
+
+/// Precisão real do campo `net`. Governa a apresentação de toda data futura.
+/// ATENÇÃO: `month` vem de net_precision.abbrev = "M", `minute` de "MIN".
+/// Confundir os dois faz um lançamento a um ano de distância tickar segundos. BR-08
+enum NetPrecision {
+  second
+  minute
+  hour
+  day
+  month
+  quarter_1
+  quarter_2
+  quarter_3
+  quarter_4
+  half_1
+  half_2
+  year
+  unknown // abbrev desconhecido ou nulo — nunca tica. BR-08
+}
+
+enum ActivityState {
+  active     // último voo <= 365 dias
+  dormant    // <= 1825 dias
+  historical // > 1825 dias
+}
+
+enum SyncLane {
+  backfill
+  upcoming_near
+  delta
+  reconcile
+  dimensions
+  derived
+}
+
+enum SyncStatus {
+  running
+  success
+  partial // gravou parte, com integridade: teto de páginas ou orçamento atingido
+  failed
+}
+
+enum RequestSource {
+  http    // conta para o orçamento de 15/h
+  fixture // não conta — dev, custo zero
+}
+
+// ------------------------------------------------------------ dimensões
+
+model Provider {
+  id           Int      @id // id da LL2, estável
+  slug         String   @unique
+  name         String
+  abbrev       String?
+  type         String?
+  countryCodes String[] @map("country_codes") // array: ESA/Arianespace é multinacional
+  foundingYear Int?     @map("founding_year")
+  parentName   String?  @map("parent_name")
+  logoUrl      String?  @map("logo_url")
+  wikiUrl      String?  @map("wiki_url")
+  description  String?
+
+  // Espelho dos contadores da LL2. NUNCA fundidos com derivados nossos. BR-10
+  llTotalLaunchCount     Int? @map("ll_total_launch_count")
+  llSuccessfulLaunches   Int? @map("ll_successful_launches")
+  llFailedLaunches       Int? @map("ll_failed_launches")
+  llPendingLaunches      Int? @map("ll_pending_launches")
+  llConsecutiveSuccesses Int? @map("ll_consecutive_successes")
+  llSuccessfulLandings   Int? @map("ll_successful_landings")
+  llAttemptedLandings    Int? @map("ll_attempted_landings")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  launches Launch[]
+  stats    ProviderStats?
+
+  @@map("providers")
+}
+
+model RocketConfig {
+  id           Int       @id
+  slug         String    @unique
+  name         String
+  fullName     String    @map("full_name")
+  variant      String?
+  families     String[] // preserva linhagem onde o provider não. BR-07
+  manufacturer String?
+  active       Boolean?
+  reusable     Boolean?
+  maidenFlight DateTime? @map("maiden_flight") @db.Date
+  wikiUrl      String?   @map("wiki_url")
+  imageUrl     String?   @map("image_url")
+
+  llTotalLaunchCount   Int? @map("ll_total_launch_count")
+  llSuccessfulLaunches Int? @map("ll_successful_launches")
+  llFailedLaunches     Int? @map("ll_failed_launches")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  launches Launch[]
+
+  @@map("rocket_configs")
+}
+
+model Location {
+  id           Int     @id
+  slug         String  @unique
+  name         String
+  countryCode  String? @map("country_code") // onde o foguete saiu do chão. BR-07
+  countryName  String? @map("country_name")
+  timezoneName String? @map("timezone_name")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  pads Pad[]
+
+  @@index([countryCode])
+  @@map("locations")
+}
+
+model Pad {
+  id   Int    @id
+  slug String @unique
+  name String
+
+  /// Nulo em plataformas marítimas e alguns sítios históricos.
+  /// (0,0) da fonte é tratado como ausência, não como Golfo da Guiné. BR-11
+  latitude   Float?
+  longitude  Float?
+  locationId Int?   @map("location_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  location Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  launches Launch[]
+
+  @@index([locationId])
+  @@map("pads")
+}
+
+model Orbit {
+  id            Int     @id
+  name          String
+  abbrev        String?
+  celestialBody String? @map("celestial_body")
+
+  launches Launch[]
+
+  @@map("orbits")
+}
+
+// ------------------------------------------------------------------ fato
+
+model Launch {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// `launch.id` da LL2. Chave de idempotência do sync.
+  externalId String @unique @map("external_id")
+  slug       String @unique
+
+  name             String
+  launchDesignator String? @map("launch_designator")
+
+  net          DateTime     @db.Timestamptz(6)
+  netPrecision NetPrecision @map("net_precision")
+  windowStart  DateTime?    @map("window_start") @db.Timestamptz(6)
+  windowEnd    DateTime?    @map("window_end") @db.Timestamptz(6)
+
+  status LaunchStatus
+
+  providerId     Int? @map("provider_id")
+  rocketConfigId Int? @map("rocket_config_id")
+  padId          Int? @map("pad_id")
+  orbitId        Int? @map("orbit_id")
+
+  missionName        String? @map("mission_name")
+  missionType        String? @map("mission_type")
+  missionDescription String? @map("mission_description")
+
+  /// Texto livre da LL2. Só exibido em status failure/partial_failure.
+  failReason String? @map("fail_reason")
+
+  imageUrl          String?  @map("image_url")
+  imageThumbnailUrl String?  @map("image_thumbnail_url")
+  imageCredit       String?  @map("image_credit")
+  imageLicenseName  String?  @map("image_license_name")
+  imageLicenseUrl   String?  @map("image_license_url")
+  /// single_use = true não pode ir para card de listagem. BR-14
+  imageSingleUse    Boolean? @map("image_single_use")
+
+  // Contadores que a LL2 entrega junto do lançamento.
+  // Oráculo de validação do pipeline + detalhe editorial. BR-10
+  agencyAttemptCount     Int? @map("agency_attempt_count")
+  agencyAttemptCountYear Int? @map("agency_attempt_count_year")
+  orbitalAttemptCount    Int? @map("orbital_attempt_count")
+  padAttemptCount        Int? @map("pad_attempt_count")
+
+  programNames String[] @map("program_names")
+
+  /// `last_updated` da LL2. Marca d'água da lane delta.
+  llLastUpdated DateTime @map("ll_last_updated") @db.Timestamptz(6)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  provider     Provider?     @relation(fields: [providerId], references: [id], onDelete: SetNull)
+  rocketConfig RocketConfig? @relation(fields: [rocketConfigId], references: [id], onDelete: SetNull)
+  pad          Pad?          @relation(fields: [padId], references: [id], onDelete: SetNull)
+  orbit        Orbit?        @relation(fields: [orbitId], references: [id], onDelete: SetNull)
+
+  @@index([net])
+  @@index([status, net])
+  @@index([providerId, net])
+  @@index([orbitId])
+  @@index([padId])
+  @@index([rocketConfigId])
+  @@index([llLastUpdated])
+  @@map("launches")
+}
+
+// --------------------------------------------------------------- derivado
+
+/// Recomputada POR INTEIRO ao fim de cada sync que gravou linha.
+/// Nunca incremental: reliabilityC depende de todos os operadores. BR-03
+model ProviderStats {
+  providerId Int @id @map("provider_id")
+
+  decidedTotal        Int @map("decided_total") // BR-01 CONCLUDED
+  successCount        Int @map("success_count")
+  failureCount        Int @map("failure_count")
+  partialFailureCount Int @map("partial_failure_count")
+  pendingCount        Int @map("pending_count") // BR-01 UPCOMING, nunca somado
+  attemptedTotal      Int @map("attempted_total") // BR-01 ATTEMPTED
+
+  successCredit Float @map("success_credit") // `s` de BR-02, parcial vale 0,5
+
+  trailing365 Int @map("trailing_365")
+  previous365 Int @map("previous_365")
+
+  successRateRaw Float? @map("success_rate_raw") // BR-04, evidência, nunca ordena
+  reliability    Float? // BR-03, null abaixo do piso
+  momentum       Float? // BR-05, null abaixo do piso
+  cadence        Float? // BR-06, null se inativo
+
+  activityState ActivityState @map("activity_state")
+  peakYear      Int?          @map("peak_year") // BR-06, para historical
+  peakYearCount Int?          @map("peak_year_count")
+
+  firstLaunchNet DateTime? @map("first_launch_net") @db.Timestamptz(6)
+  lastLaunchNet  DateTime? @map("last_launch_net") @db.Timestamptz(6)
+
+  // Auditoria: sem isto um score na tela não pode ser explicado — C muda a cada run. BR-03
+  reliabilityC Float    @map("reliability_c")
+  reliabilityM Int      @map("reliability_m")
+  windowStart  DateTime @map("window_start") @db.Timestamptz(6)
+  computedAt   DateTime @map("computed_at") @db.Timestamptz(6)
+
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([reliability])
+  @@index([trailing365])
+  @@map("provider_stats")
+}
+
+// -------------------------------------------------------------- controle
+
+model SyncRun {
+  id     String     @id @default(uuid()) @db.Uuid
+  lane   SyncLane
+  status SyncStatus
+
+  startedAt  DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  finishedAt DateTime? @map("finished_at") @db.Timestamptz(6)
+
+  requestCount Int @default(0) @map("request_count")
+  pagesFetched Int @default(0) @map("pages_fetched")
+  rowsUpserted Int @default(0) @map("rows_upserted")
+  rowsFailed   Int @default(0) @map("rows_failed")
+
+  error String?
+
+  @@index([lane, startedAt(sort: Desc)])
+  @@index([status])
+  @@map("sync_runs")
+}
+
+/// Cursor do backfill e marca d'água do delta. Uma linha por lane.
+model SyncCursor {
+  lane SyncLane @id
+
+  windowIndex Int?      @map("window_index")
+  nextOffset  Int?      @map("next_offset")
+  watermark   DateTime? @db.Timestamptz(6)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(6)
+
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("sync_cursors")
+}
+
+/// Última sonda de integridade da lane `reconcile`. Uma linha só (id=1),
+/// sempre upsertada — não é histórico, é "o resultado mais recente".
+model IntegrityProbe {
+  id Int @id @default(1)
+
+  remoteCount Int @map("remote_count")
+  localCount  Int @map("local_count")
+  drift       Int
+
+  probedAt DateTime @map("probed_at") @db.Timestamptz(6)
+
+  @@map("integrity_probes")
+}
+
+/// Ledger de requests. É o rate limiter E a prova auditável do orçamento.
+/// Contador em memória reseta no restart e fura o teto sem ninguém ver. BR-13
+model ApiRequest {
+  id          BigInt        @id @default(autoincrement())
+  requestedAt DateTime      @default(now()) @map("requested_at") @db.Timestamptz(6)
+  lane        SyncLane
+  endpoint    String
+  httpStatus  Int?          @map("http_status")
+  durationMs  Int?          @map("duration_ms")
+  source      RequestSource @default(http)
+
+  @@index([requestedAt(sort: Desc)])
+  @@index([source, requestedAt(sort: Desc)])
+  @@map("api_requests")
+}

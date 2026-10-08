@@ -1,0 +1,36 @@
+{
+  "name": "spacek",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "dev": "pnpm --parallel --filter @spacek/api --filter @spacek/web dev",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,mjs,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mjs,json,md,yaml,yml}\"",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "db:migrate": "pnpm --filter @spacek/api prisma:migrate",
+    "db:generate": "pnpm --filter @spacek/api prisma:generate",
+    "sync:backfill": "pnpm --filter @spacek/api sync:backfill",
+    "sync:pass": "pnpm --filter @spacek/api sync:pass"
+  },
+  "pnpm": {
+    "overrides": {
+      "@nestjs/swagger>js-yaml": "^5.4.1",
+      "@prisma/config>deepmerge-ts": "^8.0.0"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^9.1.2",
+    "prettier": "^3.9.9",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.71.1"
+  }
+}

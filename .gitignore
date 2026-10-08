@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+backups/
+.DS_Store
+.claude/
+
+# symlink para o .env da raiz (fonte única)
+apps/*/.env
+*.log

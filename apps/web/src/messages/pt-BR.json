@@ -1,0 +1,421 @@
+{
+  "site": {
+    "name": "SpaceK",
+    "tagline": "Space Intelligence",
+    "description": "Análise de lançamentos sobre o arquivo completo da Launch Library 2, de Sputnik 1 à semana que vem."
+  },
+  "nav": {
+    "home": "Início",
+    "launches": "Lançamentos",
+    "companies": "Operadores",
+    "analytics": "Análises",
+    "map": "Mapa",
+    "skipToContent": "Pular para o conteúdo",
+    "primary": "Principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "locale": {
+    "label": "Idioma",
+    "en": "English",
+    "pt-BR": "Português (Brasil)"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "toggle": "Alternar tema claro e escuro"
+  },
+  "state": {
+    "loading": "Carregando",
+    "empty": {
+      "title": "Nada corresponde a estes filtros",
+      "withFilters": "Filtros ativos: {filters}.",
+      "clear": "Limpar filtros"
+    },
+    "error": {
+      "title": "Não foi possível carregar esta seção",
+      "body": "Não foi possível carregar os dados desta consulta. Tente novamente, limpe os filtros ou volte à visão geral.",
+      "retry": "Tentar de novo",
+      "backHome": "Voltar ao início",
+      "clear": "Limpar filtros"
+    },
+    "notFound": {
+      "title": "Não encontrado",
+      "body": "Nenhum registro corresponde a este endereço.",
+      "backHome": "Voltar ao início"
+    },
+    "updating": "Atualizando resultados…"
+  },
+  "dataHealth": {
+    "stale": {
+      "title": "O dado está atrasado",
+      "body": "Último sync bem-sucedido {age}. O orçamento da Launch Library 2 é de 15 requests por hora, então os números podem estar defasados."
+    },
+    "critical": {
+      "title": "O dado tem mais de um dia",
+      "body": "Último sync bem-sucedido {age}. Lançamentos futuros em particular podem estar errados."
+    },
+    "source": {
+      "devMirror": "Exibindo dado do mirror de desenvolvimento, não de produção.",
+      "fixtures": "Exibindo dado de fixture, não dado ao vivo."
+    },
+    "sample": {
+      "coverage": "{count, number} lançamentos, {from}–{to}.",
+      "providerWindow": "Rankings de operador cobrem os últimos 10 anos.",
+      "freshness": "Dado atualizado {age}.",
+      "incomplete": "O arquivo ainda está sendo carregado — a cobertura é parcial."
+    },
+    "scope": {
+      "label": "Amostra",
+      "value": "{count, number} lançamentos no recorte"
+    },
+    "contract": {
+      "title": "Alguns dados da fonte precisam de revisão",
+      "body": "O formato recebido da Launch Library 2 mudou. Os últimos dados válidos continuam disponíveis enquanto a integração é revisada."
+    }
+  },
+  "attribution": {
+    "data": "Dado fornecido por The Space Devs — Launch Library 2",
+    "imageCredit": "Imagem: {credit}",
+    "license": "Licença: {name}"
+  },
+  "footer": {
+    "builtWith": "Projeto de portfólio com dados públicos de exploração espacial."
+  },
+  "pagination": {
+    "label": "Paginação",
+    "prev": "Anterior",
+    "next": "Próxima",
+    "pageOf": "Página {page, number} de {totalPages, number}"
+  },
+  "charts": {
+    "partialYear": "Parcial",
+    "yearsLegend": {
+      "success": "Sucesso",
+      "partial": "Falha parcial",
+      "failure": "Falha",
+      "pending": "Pendente"
+    },
+    "launches": "Lançamentos",
+    "year": "Ano",
+    "yearSummary": "{year}: {total, number} lançamentos, {success, number} sucessos, {partial, number} falhas parciais, {failure, number} falhas, {pending, number} pendentes.",
+    "reliabilityScale": "Confiabilidade · escala de {min} a {max}",
+    "categoryScale": "Barras: lançamentos · rótulos: contagem e participação"
+  },
+  "launchStatus": {
+    "go": "Confirmado",
+    "tbd": "A definir",
+    "tbc": "A confirmar",
+    "hold": "Em espera",
+    "in_flight": "Em voo",
+    "success": "Bem-sucedido",
+    "failure": "Falhou",
+    "partial_failure": "Falha parcial"
+  },
+  "countdown": {
+    "awaitingResult": "Aguardando resultado",
+    "windowOpen": "Janela aberta",
+    "windowRange": "Janela {start}–{end}",
+    "dayLabel": "{relative} · {date}",
+    "quarter": "Q{q} {year}",
+    "half": "H{h} {year}",
+    "yearTbd": "{year} (a definir)",
+    "unknown": "Data a definir",
+    "updated": "Dado atualizado {age}"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Próximo lançamento",
+      "liveNow": "Em voo agora",
+      "lastLaunch": "Último lançamento",
+      "notConfirmed": "Data não confirmada",
+      "noData": "Ainda não há dado de lançamento disponível."
+    },
+    "thisWeek": {
+      "title": "Esta semana no espaço",
+      "empty": "Nenhum lançamento nesta janela.",
+      "liveNow": "Em voo agora"
+    },
+    "trailing12Months": {
+      "title": "Últimos 12 meses",
+      "total": "Lançamentos",
+      "successful": "Bem-sucedidos",
+      "successRate": "Taxa de sucesso",
+      "insufficientData": "Dado insuficiente",
+      "partial": "Falhas parciais",
+      "failed": "Falhas"
+    },
+    "yearsChart": {
+      "title": "Lançamentos por ano",
+      "sum": "{count, number} nos últimos 20 anos"
+    },
+    "topProviders": {
+      "title": "Top operadores"
+    },
+    "mapSummary": {
+      "summary": "{pads, number} sítios de lançamento em {countries, number} países",
+      "viewMap": "Ver mapa →"
+    },
+    "intro": {
+      "eyebrow": "Do próximo voo ao arquivo completo",
+      "title": "Entenda o ritmo da exploração espacial.",
+      "description": "Acompanhe os próximos lançamentos, explore missões e compare operadores com a amostra, os resultados e a precisão dos dados à vista.",
+      "upcoming": {
+        "question": "O que vem a seguir?",
+        "description": "Próximo lançamento e agenda da semana."
+      },
+      "archive": {
+        "question": "O que já voou?",
+        "description": "Arquivo de missões, foguetes e destinos."
+      },
+      "operators": {
+        "question": "Quem está lançando?",
+        "description": "Atividade e confiabilidade dos operadores."
+      },
+      "trends": {
+        "question": "Como isso está mudando?",
+        "description": "Tendências por ano, órbita e operador."
+      }
+    }
+  },
+  "launches": {
+    "title": "Lançamentos",
+    "filters": {
+      "any": "Qualquer",
+      "clear": "Limpar filtros",
+      "search": {
+        "label": "Busca",
+        "placeholder": "Missão, foguete…",
+        "hint": "Mínimo de 2 caracteres. Busca após digitar."
+      },
+      "year": {
+        "label": "Ano"
+      },
+      "provider": {
+        "label": "Operador"
+      },
+      "country": {
+        "label": "País do sítio"
+      },
+      "rocket": {
+        "label": "Foguete"
+      },
+      "orbit": {
+        "label": "Órbita",
+        "unknown": "Sem dado de órbita"
+      },
+      "status": {
+        "label": "Status"
+      },
+      "outcome": {
+        "label": "Resultado",
+        "decided": "Decidido",
+        "pending": "Pendente"
+      }
+    },
+    "table": {
+      "date": "Data",
+      "mission": "Missão",
+      "rocket": "Foguete",
+      "site": "Sítio",
+      "orbit": "Órbita",
+      "status": "Status",
+      "unknownOrbit": "Sem dado de órbita"
+    },
+    "pagination": {
+      "totalResults": "{count, number} lançamentos"
+    },
+    "active": {
+      "search": "Busca: \"{value}\"",
+      "year": "Ano: {value}",
+      "provider": "Operador: {value}",
+      "country": "País: {value}",
+      "rocket": "Foguete: {value}",
+      "orbit": "Órbita: {value}",
+      "orbitUnknown": "Órbita: sem dado",
+      "status": "Status: {value}",
+      "outcomeDecided": "Resultado: Decidido",
+      "outcomePending": "Resultado: Pendente"
+    }
+  },
+  "companies": {
+    "title": "Operadores",
+    "totalResults": "{count, number} operadores",
+    "momentumLabel": "Momentum {value}",
+    "insufficientHistory": "Histórico insuficiente",
+    "globalRate": "Todo score aqui é encolhido para a taxa do setor de {value} — veja a página do operador para a conta exata.",
+    "activity": {
+      "flown": "{count, number} voados",
+      "planned": "+{count, number} planejados"
+    },
+    "cadence": {
+      "active": "{value}/mês",
+      "dormant": "{count, number} · último voo em {year}",
+      "historical": "{count, number} · {from}–{to} · pico: {peakCount} em {peakYear}"
+    },
+    "filters": {
+      "any": "Qualquer",
+      "sort": {
+        "label": "Ordenar por",
+        "activity": "Atividade",
+        "reliability": "Reliability",
+        "total": "Total",
+        "cadence": "Cadência",
+        "momentum": "Momentum"
+      },
+      "country": {
+        "label": "País do sítio"
+      },
+      "clear": "Limpar filtros"
+    },
+    "table": {
+      "rank": "#",
+      "name": "Operador",
+      "country": "País",
+      "activity": "Atividade",
+      "reliability": "Reliability",
+      "momentum": "Momentum",
+      "cadence": "Cadência"
+    },
+    "detail": {
+      "wiki": "Wikipédia",
+      "audit": {
+        "title": "Auditoria de reliability",
+        "formula": "n/(n+m) · (s/n) + m/(n+m) · C = {result}",
+        "n": "n — lançamentos concluídos na janela",
+        "m": "m — peso do prior (BR-03)",
+        "s": "s — crédito de sucesso",
+        "c": "C — crédito médio do setor",
+        "windowSince": "Janela desde {date}",
+        "computedAt": "Calculado {age}",
+        "raw": "Cru (s/n)",
+        "shrunk": "Encolhido (reliability)",
+        "industry": "Setor (C)"
+      },
+      "rockets": "Foguetes usados",
+      "otherRockets": "{typesCount, number} outros foguetes ({count, number})",
+      "otherOrbits": "{typesCount, number} outras órbitas ({count, number})",
+      "orbits": "Órbitas usadas",
+      "launchesPerYear": "Lançamentos por ano",
+      "recentLaunches": "Lançamentos recentes",
+      "upcomingLaunches": "Próximos lançamentos",
+      "consecutiveSuccesses": "{count, number} sucessos consecutivos (LL2)",
+      "historicalRange": "{count, number} lançamentos · {from}–{to} · pico: {peakCount} em {peakYear}",
+      "noReliabilityHistorical": "Operador histórico — sem score de reliability (BR-06)."
+    }
+  },
+  "missionDetail": {
+    "operator": "Operador",
+    "rocket": "Foguete",
+    "site": "Sítio",
+    "orbit": "Órbita",
+    "noOrbitData": "Sem dado de órbita",
+    "mission": "Missão",
+    "reusable": "Reutilizável",
+    "inServiceSince": "Em serviço desde {year}",
+    "failReason": "O que deu errado",
+    "agencyAttempt": "Tentativa de lançamento nº {count} da {name} (LL2)"
+  },
+  "analytics": {
+    "title": "Análises",
+    "filters": {
+      "any": "Qualquer",
+      "clear": "Limpar filtros",
+      "fromYear": {
+        "label": "De (ano)"
+      },
+      "toYear": {
+        "label": "Até (ano)"
+      },
+      "provider": {
+        "label": "Operador"
+      },
+      "country": {
+        "label": "País do sítio"
+      },
+      "rocket": {
+        "label": "Foguete"
+      },
+      "orbit": {
+        "label": "Órbita",
+        "unknown": "Sem dado de órbita"
+      }
+    },
+    "active": {
+      "fromYear": "De: {value}",
+      "toYear": "Até: {value}",
+      "provider": "Operador: {value}",
+      "country": "País: {value}",
+      "rocket": "Foguete: {value}",
+      "orbit": "Órbita: {value}",
+      "orbitUnknown": "Órbita: sem dado"
+    },
+    "years": {
+      "title": "Lançamentos por ano",
+      "claim": "{year} foi o ano mais movimentado desta amostra, com {count, number} lançamentos."
+    },
+    "orbits": {
+      "title": "Distribuição por órbita",
+      "claim": "{name} representa {sharePct} dos lançamentos desta amostra.",
+      "other": "{typesCount, number} outras órbitas ({count, number})",
+      "unknown": "Sem dado de órbita"
+    },
+    "providers": {
+      "title": "Comparação entre operadores",
+      "claim": "{name} lidera a comparação com {reliability}.",
+      "claimNone": "Nenhum operador neste recorte tem histórico suficiente pra um score de reliability ainda.",
+      "insufficientHistory": "Histórico insuficiente",
+      "windowNote": "Confiabilidade usa os últimos 10 anos de cada operador, com ajuste pela média da indústria. Os filtros selecionam os operadores da comparação; não recalculam seus scores para o período escolhido."
+    },
+    "scrollytelling": {
+      "eras": {
+        "spaceRace": "1957–1969 — a Corrida Espacial: do Sputnik à primeira chegada à Lua, quase inteiramente conduzida por dois programas nacionais.",
+        "coldWarToPost": "1970–2000 — rotina e desgaste: a cadência da Guerra Fria dá lugar à desaceleração pós-soviética dos anos 1990.",
+        "commercialConsolidation": "2001–2015 — consolidação comercial: operadores privados entram no mercado, mas foguetes descartáveis ainda dominam o custo por voo.",
+        "reusableEra": "2016–hoje — a era da reutilização: a recuperação de estágios derruba o custo por voo, e a cadência sobe mais rápido que em qualquer período anterior."
+      }
+    }
+  },
+  "map": {
+    "title": "Mapa de lançamentos",
+    "svgTitle": "Mapa-múndi dos sítios de lançamento",
+    "markerLabel": "{name} — {count, number} lançamentos",
+    "omitted": "{count, number} sítios de lançamento sem coordenada publicada não aparecem no mapa.",
+    "filters": {
+      "any": "Qualquer",
+      "clear": "Limpar filtros",
+      "year": {
+        "label": "Ano"
+      },
+      "provider": {
+        "label": "Operador"
+      },
+      "country": {
+        "label": "País do sítio"
+      },
+      "status": {
+        "label": "Status"
+      }
+    },
+    "active": {
+      "year": "Ano: {value}",
+      "provider": "Operador: {value}",
+      "country": "País: {value}",
+      "status": "Status: {value}"
+    },
+    "detail": {
+      "prompt": "Selecione um local no mapa ou na lista para ver os detalhes.",
+      "noCountry": "País desconhecido",
+      "launchCountLabel": "Lançamentos",
+      "lastLaunchLabel": "Último lançamento",
+      "nextLaunchLabel": "Próximo lançamento",
+      "noNextLaunch": "Nenhum agendado",
+      "topProviderLabel": "Operador mais ativo"
+    },
+    "selectSite": "Escolha um local de lançamento",
+    "selectPrompt": "Selecione um local…",
+    "interactionHint": "Toque em um ponto ou use a lista para explorar os locais."
+  }
+}

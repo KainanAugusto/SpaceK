@@ -1,0 +1,43 @@
+# Existing PostgreSQL on the host; DATABASE_URL is held in a server-only file.
+name: spacek
+services:
+  api:
+    image: ${SPACEK_API_IMAGE:?Set SPACEK_API_IMAGE}
+    container_name: spacek-api
+    env_file: .env.production
+    restart: unless-stopped
+    init: true
+    networks: [apps]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 80
+    logging: { driver: local, options: { max-size: 10m, max-file: "3" } }
+  web:
+    image: ${SPACEK_WEB_IMAGE:?Set SPACEK_WEB_IMAGE}
+    container_name: spacek-web
+    environment:
+      API_BASE_URL: http://spacek-api:3003
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+    init: true
+    ports: ["127.0.0.1:3005:3002"]
+    networks: [apps]
+    read_only: true
+    tmpfs:
+      - "/tmp:size=64m,mode=1777"
+      - "/app/apps/web/.next/cache:size=32m,uid=1000,gid=1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 80
+    logging: { driver: local, options: { max-size: 10m, max-file: "3" } }
+networks:
+  apps:
+    external: true
+    name: apps-internal

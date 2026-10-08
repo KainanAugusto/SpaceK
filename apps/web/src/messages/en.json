@@ -1,0 +1,421 @@
+{
+  "site": {
+    "name": "SpaceK",
+    "tagline": "Space Intelligence",
+    "description": "Launch analytics over the complete Launch Library 2 archive, from Sputnik 1 to next week."
+  },
+  "nav": {
+    "home": "Home",
+    "launches": "Launches",
+    "companies": "Companies",
+    "analytics": "Analytics",
+    "map": "Map",
+    "skipToContent": "Skip to content",
+    "primary": "Primary",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "locale": {
+    "label": "Language",
+    "en": "English",
+    "pt-BR": "Português (Brasil)"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "toggle": "Toggle light and dark theme"
+  },
+  "state": {
+    "loading": "Loading",
+    "empty": {
+      "title": "Nothing matches these filters",
+      "withFilters": "Active filters: {filters}.",
+      "clear": "Clear filters"
+    },
+    "error": {
+      "title": "This section could not be loaded",
+      "body": "This query could not be loaded. Try again, clear any filters or return to the overview.",
+      "retry": "Try again",
+      "backHome": "Back to overview",
+      "clear": "Clear filters"
+    },
+    "notFound": {
+      "title": "Not found",
+      "body": "No record matches this address.",
+      "backHome": "Back to home"
+    },
+    "updating": "Updating results…"
+  },
+  "dataHealth": {
+    "stale": {
+      "title": "Data is behind",
+      "body": "Last successful sync {age}. The Launch Library 2 budget is 15 requests per hour, so figures may lag."
+    },
+    "critical": {
+      "title": "Data is more than a day old",
+      "body": "Last successful sync {age}. Upcoming launches in particular may be wrong."
+    },
+    "source": {
+      "devMirror": "Showing data from the development mirror, not production.",
+      "fixtures": "Showing fixture data, not live data."
+    },
+    "sample": {
+      "coverage": "{count, number} launches, {from}–{to}.",
+      "providerWindow": "Company rankings cover the last 10 years.",
+      "freshness": "Data updated {age}.",
+      "incomplete": "The archive is still being backfilled — coverage is partial."
+    },
+    "scope": {
+      "label": "Sample",
+      "value": "{count, number} launches in scope"
+    },
+    "contract": {
+      "title": "Some source data needs review",
+      "body": "The format received from Launch Library 2 changed. The last valid data remains available while the integration is reviewed."
+    }
+  },
+  "attribution": {
+    "data": "Data provided by The Space Devs — Launch Library 2",
+    "imageCredit": "Image: {credit}",
+    "license": "License: {name}"
+  },
+  "footer": {
+    "builtWith": "A portfolio project exploring public spaceflight data."
+  },
+  "pagination": {
+    "label": "Pagination",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page, number} of {totalPages, number}"
+  },
+  "charts": {
+    "partialYear": "Partial",
+    "yearsLegend": {
+      "success": "Success",
+      "partial": "Partial failure",
+      "failure": "Failure",
+      "pending": "Pending"
+    },
+    "launches": "Launches",
+    "year": "Year",
+    "yearSummary": "{year}: {total, number} launches, {success, number} successes, {partial, number} partial failures, {failure, number} failures, {pending, number} pending.",
+    "reliabilityScale": "Reliability · {min} to {max} scale",
+    "categoryScale": "Bars: launches · labels: count and share"
+  },
+  "launchStatus": {
+    "go": "Go",
+    "tbd": "TBD",
+    "tbc": "TBC",
+    "hold": "On hold",
+    "in_flight": "In flight",
+    "success": "Successful",
+    "failure": "Failed",
+    "partial_failure": "Partial failure"
+  },
+  "countdown": {
+    "awaitingResult": "Awaiting result",
+    "windowOpen": "Window open",
+    "windowRange": "Window {start}–{end}",
+    "dayLabel": "{relative} · {date}",
+    "quarter": "Q{q} {year}",
+    "half": "H{h} {year}",
+    "yearTbd": "{year} (TBD)",
+    "unknown": "Date to be determined",
+    "updated": "Data updated {age}"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Next launch",
+      "liveNow": "Live now",
+      "lastLaunch": "Last launch",
+      "notConfirmed": "Date not confirmed",
+      "noData": "No launch data available yet."
+    },
+    "thisWeek": {
+      "title": "This week in space",
+      "empty": "No launches in this window.",
+      "liveNow": "Live now"
+    },
+    "trailing12Months": {
+      "title": "Last 12 months",
+      "total": "Launches",
+      "successful": "Successful",
+      "successRate": "Success rate",
+      "insufficientData": "Not enough data",
+      "partial": "Partial failures",
+      "failed": "Failures"
+    },
+    "yearsChart": {
+      "title": "Launches per year",
+      "sum": "{count, number} in the last 20 years"
+    },
+    "topProviders": {
+      "title": "Top operators"
+    },
+    "mapSummary": {
+      "summary": "{pads, number} launch pads across {countries, number} countries",
+      "viewMap": "View map →"
+    },
+    "intro": {
+      "eyebrow": "From the next flight to the full archive",
+      "title": "Understand the pace of spaceflight.",
+      "description": "Track upcoming launches, explore missions and compare operators with the sample, outcomes and data precision in view.",
+      "upcoming": {
+        "question": "What flies next?",
+        "description": "The next launch and this week’s schedule."
+      },
+      "archive": {
+        "question": "What has flown?",
+        "description": "The archive of missions, rockets and destinations."
+      },
+      "operators": {
+        "question": "Who is launching?",
+        "description": "Operator activity and reliability."
+      },
+      "trends": {
+        "question": "How is it changing?",
+        "description": "Trends by year, orbit and operator."
+      }
+    }
+  },
+  "launches": {
+    "title": "Launches",
+    "filters": {
+      "any": "Any",
+      "clear": "Clear filters",
+      "search": {
+        "label": "Search",
+        "placeholder": "Mission, rocket…",
+        "hint": "At least 2 characters. Searches as you type."
+      },
+      "year": {
+        "label": "Year"
+      },
+      "provider": {
+        "label": "Operator"
+      },
+      "country": {
+        "label": "Site country"
+      },
+      "rocket": {
+        "label": "Rocket"
+      },
+      "orbit": {
+        "label": "Orbit",
+        "unknown": "No orbit data"
+      },
+      "status": {
+        "label": "Status"
+      },
+      "outcome": {
+        "label": "Result",
+        "decided": "Decided",
+        "pending": "Pending"
+      }
+    },
+    "table": {
+      "date": "Date",
+      "mission": "Mission",
+      "rocket": "Rocket",
+      "site": "Site",
+      "orbit": "Orbit",
+      "status": "Status",
+      "unknownOrbit": "No orbit data"
+    },
+    "pagination": {
+      "totalResults": "{count, number} launches"
+    },
+    "active": {
+      "search": "Search: \"{value}\"",
+      "year": "Year: {value}",
+      "provider": "Operator: {value}",
+      "country": "Country: {value}",
+      "rocket": "Rocket: {value}",
+      "orbit": "Orbit: {value}",
+      "orbitUnknown": "Orbit: No orbit data",
+      "status": "Status: {value}",
+      "outcomeDecided": "Result: Decided",
+      "outcomePending": "Result: Pending"
+    }
+  },
+  "companies": {
+    "title": "Companies",
+    "totalResults": "{count, number} companies",
+    "momentumLabel": "Momentum {value}",
+    "insufficientHistory": "Not enough flights",
+    "globalRate": "Every score here is shrunk toward the industry-wide rate of {value} — see an operator's page for the exact math.",
+    "activity": {
+      "flown": "{count, number} flown",
+      "planned": "+{count, number} planned"
+    },
+    "cadence": {
+      "active": "{value}/mo",
+      "dormant": "{count, number} · last flight in {year}",
+      "historical": "{count, number} · {from}–{to} · peak: {peakCount} in {peakYear}"
+    },
+    "filters": {
+      "any": "Any",
+      "sort": {
+        "label": "Sort by",
+        "activity": "Activity",
+        "reliability": "Reliability",
+        "total": "Total",
+        "cadence": "Cadence",
+        "momentum": "Momentum"
+      },
+      "country": {
+        "label": "Site country"
+      },
+      "clear": "Clear filters"
+    },
+    "table": {
+      "rank": "#",
+      "name": "Operator",
+      "country": "Country",
+      "activity": "Activity",
+      "reliability": "Reliability",
+      "momentum": "Momentum",
+      "cadence": "Cadence"
+    },
+    "detail": {
+      "wiki": "Wikipedia",
+      "audit": {
+        "title": "Reliability audit",
+        "formula": "n/(n+m) · (s/n) + m/(n+m) · C = {result}",
+        "n": "n — concluded launches in window",
+        "m": "m — prior weight (BR-03)",
+        "s": "s — success credit",
+        "c": "C — industry-wide credit average",
+        "windowSince": "Window since {date}",
+        "computedAt": "Computed {age}",
+        "raw": "Raw (s/n)",
+        "shrunk": "Shrunk (reliability)",
+        "industry": "Industry (C)"
+      },
+      "rockets": "Rockets used",
+      "otherRockets": "{typesCount, number} other rockets ({count, number})",
+      "otherOrbits": "{typesCount, number} other orbits ({count, number})",
+      "orbits": "Orbits used",
+      "launchesPerYear": "Launches per year",
+      "recentLaunches": "Recent launches",
+      "upcomingLaunches": "Upcoming launches",
+      "consecutiveSuccesses": "{count, number} consecutive successes (LL2)",
+      "historicalRange": "{count, number} launches · {from}–{to} · peak: {peakCount} in {peakYear}",
+      "noReliabilityHistorical": "Historical operator — no reliability score (BR-06)."
+    }
+  },
+  "missionDetail": {
+    "operator": "Operator",
+    "rocket": "Rocket",
+    "site": "Site",
+    "orbit": "Orbit",
+    "noOrbitData": "No orbit data",
+    "mission": "Mission",
+    "reusable": "Reusable",
+    "inServiceSince": "In service since {year}",
+    "failReason": "What went wrong",
+    "agencyAttempt": "Launch attempt #{count} for {name} (LL2)"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "filters": {
+      "any": "Any",
+      "clear": "Clear filters",
+      "fromYear": {
+        "label": "From year"
+      },
+      "toYear": {
+        "label": "To year"
+      },
+      "provider": {
+        "label": "Operator"
+      },
+      "country": {
+        "label": "Site country"
+      },
+      "rocket": {
+        "label": "Rocket"
+      },
+      "orbit": {
+        "label": "Orbit",
+        "unknown": "No orbit data"
+      }
+    },
+    "active": {
+      "fromYear": "From: {value}",
+      "toYear": "To: {value}",
+      "provider": "Operator: {value}",
+      "country": "Country: {value}",
+      "rocket": "Rocket: {value}",
+      "orbit": "Orbit: {value}",
+      "orbitUnknown": "Orbit: No orbit data"
+    },
+    "years": {
+      "title": "Launches per year",
+      "claim": "{year} was the busiest year in this scope, with {count, number} launches."
+    },
+    "orbits": {
+      "title": "Orbit distribution",
+      "claim": "{name} accounts for {sharePct} of launches in this scope.",
+      "other": "{typesCount, number} other orbits ({count, number})",
+      "unknown": "No orbit data"
+    },
+    "providers": {
+      "title": "Operator comparison",
+      "claim": "{name} leads the comparison at {reliability}.",
+      "claimNone": "No operator in this scope has enough history for a reliability score yet.",
+      "insufficientHistory": "Not enough flights",
+      "windowNote": "Reliability uses each operator’s last 10 years, adjusted toward the industry average. Filters select the operators compared; they do not recalculate their scores for the selected period."
+    },
+    "scrollytelling": {
+      "eras": {
+        "spaceRace": "1957–1969 — the Space Race: from Sputnik to the first Moon landing, driven almost entirely by two national programs.",
+        "coldWarToPost": "1970–2000 — routine and attrition: Cold War cadence gives way to the post-Soviet slowdown of the 1990s.",
+        "commercialConsolidation": "2001–2015 — commercial consolidation: private operators enter the market, but expendable rockets still dominate cost per flight.",
+        "reusableEra": "2016–today — the reusable era: booster recovery collapses cost per flight, and cadence climbs faster than in any prior period."
+      }
+    }
+  },
+  "map": {
+    "title": "Launch Map",
+    "svgTitle": "World map of launch sites",
+    "markerLabel": "{name} — {count, number} launches",
+    "omitted": "{count, number} launch sites without published coordinates aren't shown on the map.",
+    "filters": {
+      "any": "Any",
+      "clear": "Clear filters",
+      "year": {
+        "label": "Year"
+      },
+      "provider": {
+        "label": "Operator"
+      },
+      "country": {
+        "label": "Site country"
+      },
+      "status": {
+        "label": "Status"
+      }
+    },
+    "active": {
+      "year": "Year: {value}",
+      "provider": "Operator: {value}",
+      "country": "Country: {value}",
+      "status": "Status: {value}"
+    },
+    "detail": {
+      "prompt": "Select a site on the map or in the list to see details.",
+      "noCountry": "Unknown country",
+      "launchCountLabel": "Launches",
+      "lastLaunchLabel": "Last launch",
+      "nextLaunchLabel": "Next launch",
+      "noNextLaunch": "None scheduled",
+      "topProviderLabel": "Most active operator"
+    },
+    "selectSite": "Choose a launch site",
+    "selectPrompt": "Select a site…",
+    "interactionHint": "Select a marker or use the list to explore launch sites."
+  }
+}

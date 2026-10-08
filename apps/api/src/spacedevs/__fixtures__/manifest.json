@@ -1,0 +1,34 @@
+{
+  "real": {
+    "source": "https://lldev.thespacedevs.com/2.3.0/ (mirror — dataset reduzido, 544 lançamentos)",
+    "capturedAt": "2026-08-18",
+    "files": {
+      "launches-page-0.json": "launches/?limit=100&offset=0&mode=normal&ordering=net — os 100 mais antigos (desde os primeiros do mirror)",
+      "launches-page-1.json": "mesma consulta, offset=100",
+      "launches-page-2.json": "mesma consulta, offset=200",
+      "launches-upcoming.json": "launches/upcoming/?limit=100&mode=normal — mistura real de net_precision e status, usada para validar BR-08/BR-09",
+      "launcher-configurations-page-0.json": "launcher_configurations/?limit=100&mode=detailed — mode=detailed é OBRIGATÓRIO para os contadores; list/normal não os traz",
+      "agencies-page-0.json": "agencies/?limit=50&mode=detailed",
+      "launches-historical-1957-production.json": "launches/?limit=100&offset=0&mode=normal&ordering=net — capturado de ll.thespacedevs.com (PRODUÇÃO, não o mirror), na sonda de 2 requests antes do backfill real. Achado aqui, não no mirror: net_precision pode ser o objeto INTEIRO nulo (99/100) e failreason pode vir null em vez de \"\" (85/100) — o mirror reduzido pesa para dado recente e não expõe nenhum dos dois casos."
+    },
+    "note": "O mirror é dataset real, só reduzido (544 vs ~7.969). Serve para validar shape e o mapper, MAS pesa para dado recente — dado histórico de 1957-1960 tem forma diferente (ver launches-historical-1957-production.json). Não serve para conferir número de produto — ver docs/05-pipeline-de-dados.md."
+  },
+  "adversarial": {
+    "note": "Cada arquivo é um lançamento real (SpaceX Falcon 9 | Starlink 17-5) com um campo mutado à mão, para exercitar exatamente uma regra de BR-01/BR-08/BR-11 que a amostra real não cobre.",
+    "files": {
+      "net-precision-unknown.json": "net_precision.abbrev = 'DECADE' (inexistente) — deve mapear para NetPrecision.unknown, nunca para 'second'. BR-08",
+      "pad-missing-coordinates.json": "pad.latitude/longitude = null — plataforma marítima ou sítio histórico. BR-11",
+      "pad-zero-zero-coordinates.json": "pad.latitude=0, longitude=0 — o mapper preserva o valor; é a REGRA (fora do mapper) que trata (0,0) como ausência, não Golfo da Guiné. BR-11",
+      "orphan-success-future-net.json": "status=Success com net em 2099 — o vazamento de dado velho medido em produção (1/100 upcoming reais). Deve classificar como ORPHAN em BR-01, fora de todo derivado",
+      "orphan-go-past-net.json": "status=Go com net em 2020 — linha nunca resolvida na fonte. ORPHAN em BR-01",
+      "provider-null.json": "launch_service_provider = null — não observado nas 400 amostras reais, mas BR-01 exige tolerância. providerId deve ser null, launch continua mapeável"
+    }
+  },
+  "coberto_apenas_por_dado_real": {
+    "note": "Estes casos JÁ ocorrem naturalmente no mirror — não duplicados como adversariais.",
+    "image.credit nulo": "78 de 400 lançamentos reais (launches-page-0.json e outros)",
+    "mission nula": "1 caso real: 'Ariane 64 | GO-1' em launches-upcoming.json",
+    "rocket.configuration.variant vazio (\"\")": "103 de 400 — ver spacedevs.schemas.ts:emptyStringToNull",
+    "wiki_url vazio (\"\") em agencies": "3 de 350"
+  }
+}
