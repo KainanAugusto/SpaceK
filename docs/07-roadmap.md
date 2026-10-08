@@ -1,5 +1,14 @@
 # 07 — Roadmap
 
+## Atualização 2026-10-08 — sincronização contínua e identidade visual
+
+Janela próxima a cada 15 minutos com quatro slots/h reservados; volume e retries seguem o ledger
+persistido de 15/h. `429` participa do breaker, cujo estado é auditável em `/meta/sync`. A leitura
+de páginas continua independente da fonte. Navegador atualiza somente leitura local e suspende
+em abas ocultas/offline. Interface navy/mint, introduções por área, tiles e gráficos responsivos.
+Datas UTC precisas substituem alarmes de atraso. Contrato e amostras seguem explícitos.
+Validação: 199 testes da API, typecheck, lint e build de produção.
+
 > Release de produção (2026-10-07): mapa e interface EN/PT revisados; filtros combinados,
 > navegação móvel e estados recuperáveis corrigidos. API com reserva persistente de orçamento,
 > timeout, readiness e 195 testes passando. Next.js 16/React 19, Dockerfiles, compose de produção,

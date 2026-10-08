@@ -77,7 +77,7 @@ export function LaunchMap({ pads, locale }: { pads: readonly PadSummary[]; local
               aria-pressed={isSelected}
               className={cn(
                 "cursor-pointer stroke-background transition-[fill] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground",
-                isSelected ? "fill-foreground" : "fill-muted-foreground hover:fill-foreground",
+                isSelected ? "fill-primary" : "fill-brand-cyan hover:fill-primary",
               )}
               cx={x}
               cy={y}

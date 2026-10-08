@@ -7,7 +7,7 @@ import { Countdown } from "@/components/countdown/Countdown";
 import { LaunchDate } from "@/components/launch/LaunchDate";
 import { StatusPip } from "@/components/launch/StatusPip";
 import { ImageCredit } from "@/components/data-health/Attribution";
-import { StaleBanner } from "@/components/data-health/StaleBanner";
+import { SourceNotice } from "@/components/data-health/SourceNotice";
 import { Reveal } from "@/components/motion/Reveal";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { formatCountry } from "@/lib/format/country";
@@ -49,11 +49,11 @@ export default async function MissionDetailPage({
   return (
     <div className="flex flex-col gap-8">
       <ScrollProgress />
-      <StaleBanner meta={launch.meta} />
+      <SourceNotice meta={launch.meta} />
 
-      <header className="flex flex-col gap-3">
+      <header className="intro-shell flex flex-col gap-3">
         <StatusPip status={launch.status} />
-        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{launch.name}</h1>
+        <h1 className="display-gradient font-display text-3xl font-semibold tracking-tight sm:text-4xl">{launch.name}</h1>
         {launch.missionName && launch.missionName !== launch.name ? (
           <p className="text-muted-foreground">{launch.missionName}</p>
         ) : null}

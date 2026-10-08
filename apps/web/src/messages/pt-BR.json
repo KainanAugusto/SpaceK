@@ -49,14 +49,6 @@
     "updating": "Atualizando resultados…"
   },
   "dataHealth": {
-    "stale": {
-      "title": "O dado está atrasado",
-      "body": "Último sync bem-sucedido {age}. O orçamento da Launch Library 2 é de 15 requests por hora, então os números podem estar defasados."
-    },
-    "critical": {
-      "title": "O dado tem mais de um dia",
-      "body": "Último sync bem-sucedido {age}. Lançamentos futuros em particular podem estar errados."
-    },
     "source": {
       "devMirror": "Exibindo dado do mirror de desenvolvimento, não de produção.",
       "fixtures": "Exibindo dado de fixture, não dado ao vivo."
@@ -64,7 +56,7 @@
     "sample": {
       "coverage": "{count, number} lançamentos, {from}–{to}.",
       "providerWindow": "Rankings de operador cobrem os últimos 10 anos.",
-      "freshness": "Dado atualizado {age}.",
+      "freshness": "Sincronizado em {date} UTC.",
       "incomplete": "O arquivo ainda está sendo carregado — a cobertura é parcial."
     },
     "scope": {
@@ -123,7 +115,7 @@
     "half": "H{h} {year}",
     "yearTbd": "{year} (a definir)",
     "unknown": "Data a definir",
-    "updated": "Dado atualizado {age}"
+    "updated": "Registro na fonte: {date} UTC"
   },
   "home": {
     "hero": {
@@ -182,6 +174,7 @@
   },
   "launches": {
     "title": "Lançamentos",
+    "description": "Explore missões reais, conecte operadores a foguetes e filtre o arquivo com a precisão de data que cada lançamento tem.",
     "filters": {
       "any": "Qualquer",
       "clear": "Limpar filtros",
@@ -242,6 +235,7 @@
   },
   "companies": {
     "title": "Operadores",
+    "description": "Compare atividade, cadência e confiabilidade a partir dos resultados reais, com a amostra e a aritmética do score à vista.",
     "totalResults": "{count, number} operadores",
     "momentumLabel": "Momentum {value}",
     "insufficientHistory": "Histórico insuficiente",
@@ -320,6 +314,7 @@
   },
   "analytics": {
     "title": "Análises",
+    "description": "Entenda o ritmo da exploração espacial ao longo dos anos, destinos e operadores. Cada visualização respeita os seus filtros.",
     "filters": {
       "any": "Qualquer",
       "clear": "Limpar filtros",
@@ -380,6 +375,7 @@
   },
   "map": {
     "title": "Mapa de lançamentos",
+    "description": "Explore a geografia dos voos espaciais. Selecione um sítio para conectar localização, atividade e histórico de lançamentos.",
     "svgTitle": "Mapa-múndi dos sítios de lançamento",
     "markerLabel": "{name} — {count, number} lançamentos",
     "omitted": "{count, number} sítios de lançamento sem coordenada publicada não aparecem no mapa.",

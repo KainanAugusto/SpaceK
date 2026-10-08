@@ -52,7 +52,7 @@ Todos respondem: `last_updated__gte`, `net__gte`, `net__lte`, `status`, `lsp__id
 
 ## O orçamento
 
-15 requests/hora = 360/dia para gastar em tudo.
+15 requests/hora = 360/dia para gastar em tudo. Limite confirmado na [FAQ oficial da fonte](https://github.com/TheSpaceDevs/Tutorials/blob/main/faqs/faq_TSD.md).
 
 ### Seed único
 
@@ -67,17 +67,19 @@ Roda **uma vez**. É retomável e idempotente.
 
 ### Regime permanente
 
-Gastar no máximo 8 por hora, guardar o resto para retry.
+Atualizar a janela próxima a cada 15 minutos. O ledger reserva quatro slots por hora para
+`upcoming_near`; lanes de volume param em 11/h e esperam a janela móvel abrir.
 
 | Cron (UTC) | Lane | O que faz | Requests |
 |---|---|---|---|
-| `0 * * * *` | `upcoming_near` | `/launches/upcoming/?limit=100&mode=normal` — os 100 mais próximos | 1 |
+| `*/15 * * * *` | `upcoming_near` | `/launches/upcoming/?limit=100&mode=normal` — os 100 mais próximos | 4/h |
 | `20 */3 * * *` | `delta` | `?last_updated__gte=<watermark>&ordering=last_updated&mode=normal&limit=100`, teto de 5 páginas | ≤5 |
 | `40 4 * * 0` | `reconcile` | Sonda de contagem + re-varredura do ano corrente via `net__gte`/`net__lte` | ≤4 |
-| `50 5 * * 0` | `dimensions` | Agencies + launcher configs, paginado com pausa | ≤13 |
+| `50 5 * * 0` | `dimensions` | Agencies + launcher configs, paginado com pausa | ~13, conforme a fonte |
 | após qualquer lane que gravou | `derived` | Recomputa `provider_stats` | **0** |
 
-Média ≈ 4 req/h · pico 8 · folga 7. Cabe com margem.
+Rotina ≈ 6 req/h · pico habitual 9 · folga habitual 6. `dimensions` pode atravessar a hora:
+o limiter pausa o volume sem tomar a reserva da janela próxima. Retries também reservam slots.
 
 **A lane `derived` custa zero requests.** Todo número de `BR-03` a `BR-09` é agregação sobre 8 mil
 linhas locais. Consequência de produto: as métricas podem ser horárias sem custo nenhum.
@@ -99,14 +101,14 @@ De graça, o ledger vira a **prova auditável** que `GET /meta/sync` expõe.
 
 ```
 LL2_HOURLY_LIMIT=15        # inteiro 1–15, validado por Zod; acesso anônimo apenas
-LL2_HOURLY_RESERVE=3       # reservados para `upcoming_near` enquanto o backfill roda
+LL2_HOURLY_RESERVE=4       # reservados para os quatro passes/h de `upcoming_near`
 ```
 
 | Situação | Comportamento |
 |---|---|
 | Orçamento disponível | Segue |
 | Orçamento esgotado | **Espera** até o próximo slot. Não falha, não estoura |
-| Reserva atingida durante o backfill | O backfill para; `upcoming_near` continua |
+| Reserva atingida por lane de volume | Backfill, delta, reconcile e dimensions esperam; `upcoming_near` continua |
 | `429` recebido | Respeita `Retry-After`, grava no ledger, conta como falha |
 | 3 falhas consecutivas | Circuit breaker aberto por 30 min; `breakerOpenUntil` no `/meta/sync` |
 | Timeout | 30 s (medi 12–29 s em respostas grandes), com `AbortSignal` |
@@ -168,12 +170,12 @@ duplicar linha entre páginas.
 
 ## Sync incremental
 
-### `upcoming_near` — a cada hora, 1 request
+### `upcoming_near` — a cada 15 minutos, 1 request
 
 `/launches/upcoming/?limit=100&mode=normal`. Os ~100 lançamentos mais próximos são os que mudam
-constantemente (status `tbd` → `go`, `net` remarcado). Um request por hora significa que o `net`
-do herói tem no máximo uma hora de idade — que é exatamente o número que
-[`BR-08`](03-regras-de-negocio.md) obriga a exibir na tela.
+constantemente (status `tbd` → `go`, `net` remarcado). São quatro requests/hora quando a fonte
+responde, sem nenhum consumo proporcional ao número de visitantes. O frontend atualiza leituras
+locais a cada minuto enquanto a aba está visível; cache quente de 60 s e agregado de 300 s.
 
 ### `delta` — a cada 3 h, até 5 requests
 
@@ -219,12 +221,19 @@ diferente de zero em regime permanente significa que perdemos linha — e é o a
 Mais uma re-varredura do ano corrente por `net__gte`/`net__lte`, que corrige linha antiga alterada
 sem o `last_updated` ter mudado.
 
-### `dimensions` — semanal, até 13 requests
+### `dimensions` — semanal, cerca de 13 requests
 
 `/launcher_configurations/?limit=100&mode=detailed` (6) e `/agencies/?limit=50&mode=detailed`
 (7). **`mode=detailed` é obrigatório em `launcher_configurations` — medido: sem ele, o endpoint não traz `total_launch_count`, `successful_launches`, `maiden_flight` nem `launch_cost`, que é exatamente o que essa lane existe para buscar.** É o que
 preenche os contadores da LL2 (`llTotalLaunchCount`, `llConsecutiveSuccesses`,
 `llSuccessfulLandings`) e os logos. Muda devagar; semanal é generoso.
+
+Os volumes acima são medições, não tetos de paginação. Cada endpoint é percorrido até
+`next=null`, incluindo novas páginas quando a fonte cresce. O progresso de cada página fica
+em `SyncRun`; esperar orçamento mantém o mesmo passe em execução, sem reiniciar offsets.
+Falha de rede ou restart pode repetir páginas no próximo passe semanal, com upserts
+idempotentes. O cursor persistido é necessário para o backfill de várias horas, não para
+esta coleta pequena.
 
 ### `derived` — depois de qualquer lane que gravou, 0 requests
 
@@ -289,7 +298,7 @@ Antes do backfill real. Confirma que o contrato bate com as fixtures.
 | Situação | O que acontece |
 |---|---|
 | LL2 fora por horas | Site funciona inteiro sobre o Postgres. `SyncRun` `failed`. `staleness` sobe |
-| LL2 fora por um dia | Idem, e a UI exibe o banner (`stale` → `critical` após 24 h) |
+| LL2 fora por um dia | Idem; frescor e falha ficam em `/meta/sync`, mantendo a última base válida e a data de sincronização |
 | Contrato mudou | Zod rejeita, `contractHealth: 'degraded'`, lane `failed`, **nada gravado pela metade** |
 | Orçamento esgotado | Limiter espera. Nenhum erro de usuário |
 | Breaker aberto | Lanes pulam; `breakerOpenUntil` visível no `/meta/sync` |

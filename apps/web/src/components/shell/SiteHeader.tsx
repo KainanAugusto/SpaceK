@@ -25,7 +25,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur-sm" onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }}>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3">
         <Link className="flex shrink-0 items-center gap-2 font-display text-lg font-semibold tracking-tight" href="/">
-          <Orbit aria-hidden className="size-5" />SpaceK
+          <span className="flex size-9 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary"><Orbit aria-hidden className="size-5" /></span>SpaceK
         </Link>
         <nav aria-label={t("primary")} className={cn("order-last min-w-0 w-full md:order-none md:block md:w-auto md:flex-1", !menuOpen && "hidden")} id={menuId}>
           <ul className="grid grid-cols-3 items-center gap-1 text-sm md:flex">
@@ -33,7 +33,7 @@ export function SiteHeader() {
               const active = route.href === "/" ? pathname === "/" : pathname === route.href || pathname.startsWith(`${route.href}/`);
               return (
                 <li key={route.href}>
-                  <Link aria-current={active ? "page" : undefined} className={cn("flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 transition-colors", active ? "bg-secondary font-medium text-foreground" : "text-muted-foreground hover:text-foreground")} href={route.href} onClick={() => setMenuOpen(false)}>{t(route.key)}</Link>
+                  <Link aria-current={active ? "page" : undefined} className={cn("flex min-h-11 items-center whitespace-nowrap rounded-md px-2.5 transition-colors", active ? "bg-secondary font-medium text-primary" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground")} href={route.href} onClick={() => setMenuOpen(false)}>{t(route.key)}</Link>
                 </li>
               );
             })}

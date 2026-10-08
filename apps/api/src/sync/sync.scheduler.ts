@@ -34,7 +34,7 @@ export class SyncScheduler {
     return process.env.SYNC_ENABLED !== "false";
   }
 
-  @Cron("0 * * * *", { name: "upcoming_near", ...UTC })
+  @Cron("*/15 * * * *", { name: "upcoming_near", ...UTC })
   async handleUpcomingNear(): Promise<void> {
     if (!this.enabled) return;
     await this.guarded("upcoming_near", async () => {

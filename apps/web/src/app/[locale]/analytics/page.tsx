@@ -1,5 +1,7 @@
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
-import { StaleBanner } from "@/components/data-health/StaleBanner";
+import { ChartNoAxesCombined } from "lucide-react";
+import { PageIntro } from "@/components/shell/PageIntro";
+import { SourceNotice } from "@/components/data-health/SourceNotice";
 import { SampleDeclaration, ScopeDeclaration } from "@/components/data-health/SampleDeclaration";
 import { Empty } from "@/components/states/Empty";
 import { AnalyticsFilters } from "@/components/analytics/AnalyticsFilters";
@@ -48,8 +50,8 @@ export default async function AnalyticsPage({
   if (years.scope.launchCount === 0) {
     return (
       <div className="flex flex-col gap-6">
-        <StaleBanner meta={years.meta} />
-        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+        <SourceNotice meta={years.meta} />
+        <PageIntro description={t("description")} icon={<ChartNoAxesCombined className="size-6" />} title={t("title")} />
         <AnalyticsFilters facets={facets} filters={filters} locale={locale} />
         <Empty activeFilters={activeFilterLabels} clearHref="/analytics" />
       </div>
@@ -66,9 +68,9 @@ export default async function AnalyticsPage({
   return (
     <div className="flex flex-col gap-8">
       <ScrollProgress />
-      <StaleBanner meta={years.meta} />
+      <SourceNotice meta={years.meta} />
 
-      <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+      <PageIntro description={t("description")} icon={<ChartNoAxesCombined className="size-6" />} title={t("title")} />
       <SampleDeclaration meta={years.meta} />
 
       <AnalyticsFilters facets={facets} filters={filters} locale={locale} />
@@ -98,7 +100,7 @@ export default async function AnalyticsPage({
       </section>
 
       <Reveal>
-        <section className="flex flex-col gap-4 rounded-lg border border-border p-4 sm:p-6">
+        <section className="spacek-panel flex flex-col gap-4 p-4 sm:p-6">
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t("orbits.title")}
@@ -127,7 +129,7 @@ export default async function AnalyticsPage({
       </Reveal>
 
       <Reveal>
-        <section className="flex flex-col gap-4 rounded-lg border border-border p-4 sm:p-6">
+        <section className="spacek-panel flex flex-col gap-4 p-4 sm:p-6">
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t("providers.title")}

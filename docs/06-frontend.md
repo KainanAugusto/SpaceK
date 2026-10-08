@@ -39,7 +39,7 @@ apps/web/src/
 │   ├── countdown/                  a assinatura: BR-08 tornado visível
 │   ├── charts/
 │   ├── map/
-│   └── data-health/                banner de dado velho, declaração de amostra
+│   └── data-health/                fonte, amostra e sincronização UTC
 ├── lib/
 │   ├── api/                        cliente + tipos gerados do Swagger (commitados)
 │   ├── format/                     wrappers de Intl
@@ -66,7 +66,7 @@ Um request: `GET /overview`.
 | Resumo do mapa | Contagem de sítios e países, link para `/map` | — |
 
 **Estados obrigatórios:** loading (skeleton com a mesma altura do conteúdo, sem salto de layout) ·
-erro (o que falhou e o que fazer) · **dado velho** (banner de `BR-13`) · hero em fallback (rótulo
+erro (o que falhou e o que fazer) · amostra e sincronização (`BR-13`) · hero em fallback (rótulo
 de `BR-09` degrau 4).
 
 Não existe estado vazio na home: `BR-09` garante que sempre há um herói.
@@ -85,7 +85,7 @@ Tabela com filtros: busca, ano, operador, país do sítio, foguete, órbita, sta
   uma data inventada.
 
 **Estados:** loading · **vazio com os filtros ativos nomeados e um botão de limpar** · erro ·
-dado velho.
+amostra e sincronização.
 
 ### Mission detail — `/[locale]/launches/[slug]`
 
@@ -148,14 +148,15 @@ filtros selecionam uma amostra menor.
 
 ## Estados obrigatórios — a regra geral
 
-Toda superfície que busca dado implementa **cinco** estados. Faltar um é bug, não polimento.
+Toda superfície trata loading, vazio, erro e dado ausente. A atualização de 2026-10-08 mantém
+frescor operacional em `/meta/sync` e exibe a data UTC na declaração de amostra, sem alarme de atraso.
 
 | Estado | Exigência |
 |---|---|
 | Loading | Skeleton com a altura final. Sem salto de layout |
 | Vazio | Diz **por que** está vazio (quais filtros) e oferece a ação de saída |
 | Erro | Diz o que falhou e o que fazer. Nunca a mensagem crua da API. Passa por i18n |
-| **Dado velho** | Banner de `BR-13` quando `staleness` é `stale`/`critical` |
+| Sincronização | Data exata UTC e amostra; fonte não-live identificada |
 | **Dado ausente** | `BR-11` — `null` esconde, nunca vira `0` |
 
 Erro: `error.tsx` por rota. O `code` da RFC 7807 vai para o log; a tela mostra texto de i18n —
@@ -166,10 +167,15 @@ o caminho de leitura não alcança a LL2
 ([`01`](01-arquitetura.md)), então a única falha possível é o Postgres, onde retry não ajuda
 ([ADR 0012](adr/0012-leitura-server-first-sem-tanstack-query.md)).
 
-`meta.contractHealth = degraded` exibe um aviso localizado de alteração no contrato da fonte.
+`meta.contractHealth` e `meta.staleness` ficam disponíveis para operação em `/meta/sync`.
 O layout usa `connection()` para deixar consultas fora do build, mantendo os TTLs de leitura;
 `proxy.ts` aplica o locale. Links internos usam a navegação de `next-intl`, compatível com
 o `basePath` da publicação.
+
+`LiveRefresh` atualiza a rota a cada minuto em abas visíveis e online, preservando filtros, scroll
+e estado de componente. Só consulta dados locais: nunca fala com LL2. TTLs: quente 60 s,
+catálogo/detalhe/agregados 300 s, facets 3.600 s. A fonte próxima sincroniza a cada 15 minutos.
+Identidade navy/mint/cyan e componentes responsivos estão especificados em `design.md`.
 
 ## Honestidade de dataviz
 

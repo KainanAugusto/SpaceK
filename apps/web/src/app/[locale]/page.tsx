@@ -6,7 +6,7 @@ import { ThisWeek } from "@/components/home/ThisWeek";
 import { TopProviders } from "@/components/home/TopProviders";
 import { TrailingStats } from "@/components/home/TrailingStats";
 import { YearsChart } from "@/components/home/YearsChart";
-import { StaleBanner } from "@/components/data-health/StaleBanner";
+import { SourceNotice } from "@/components/data-health/SourceNotice";
 import { Reveal } from "@/components/motion/Reveal";
 import { api } from "@/lib/api/client";
 
@@ -24,7 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="flex flex-col gap-8">
-      <StaleBanner meta={overview.meta} />
+      <SourceNotice meta={overview.meta} />
 
       <ExploreIntro meta={overview.meta} />
 

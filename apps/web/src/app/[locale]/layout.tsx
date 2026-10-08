@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/shell/SiteFooter";
 import { SiteHeader } from "@/components/shell/SiteHeader";
+import { LiveRefresh } from "@/components/shell/LiveRefresh";
 import { ThemeProvider } from "@/components/shell/ThemeProvider";
 import { routing } from "@/i18n/routing";
 import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
@@ -60,6 +61,7 @@ export default async function LocaleLayout({
               {t("skipToContent")}
             </a>
             <SiteHeader />
+            <LiveRefresh />
             <main className="mx-auto w-full max-w-6xl px-4 py-8" id="content" tabIndex={-1}>
               {children}
             </main>

@@ -3,6 +3,7 @@ import type { RequestSource, SyncLane } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import {
   getHourlyLimit,
+  getHourlyReserve,
   LL2_BREAKER_FAILURE_THRESHOLD,
   LL2_BREAKER_OPEN_MS,
   LL2_ROLLING_WINDOW_MS,
@@ -50,6 +51,9 @@ export class RateLimiterService {
 
     for (;;) {
       const nowMs = now().getTime();
+      if (isBreakerOpen(this.breaker, nowMs)) {
+        throw new SpaceDevsBreakerOpenError(new Date(this.breaker.openUntilMs as number));
+      }
       // Reserve before opening the connection. A restart or overlapping lane
       // must not erase a request already sent to the provider (BR-13).
       const reservation = await this.prisma.$transaction(async (tx) => {
@@ -64,7 +68,9 @@ export class RateLimiterService {
         const decision = decideRateLimit(
           rows.map((row) => row.requestedAt.getTime()),
           nowMs,
-          getHourlyLimit(),
+          input.lane === "upcoming_near"
+            ? getHourlyLimit()
+            : getHourlyLimit() - getHourlyReserve(),
         );
         const request = decision.canProceed
           ? await tx.apiRequest.create({
@@ -108,7 +114,7 @@ export class RateLimiterService {
 
     if (input.source === "http") {
       const outcome =
-        input.httpStatus !== null && input.httpStatus < 500
+        input.httpStatus !== null && input.httpStatus < 500 && input.httpStatus !== 429
           ? "success"
           : "failure";
       this.breaker = nextBreakerState(

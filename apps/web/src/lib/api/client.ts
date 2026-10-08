@@ -36,8 +36,8 @@ export const REVALIDATE = {
   hot: 60,
   list: 300,
   detail: 300,
-  aggregate: 1_800,
-  facets: 86_400,
+  aggregate: 300,
+  facets: 3_600,
 } as const;
 
 export type QueryValue = string | number | boolean | readonly (string | number)[] | undefined;

@@ -435,12 +435,11 @@ ETag: W/"<lastSuccessfulUpsertEpoch>-<routeKey>-<queryHash>"
 | `/overview`, `/launches/next` | `public, max-age=60, stale-while-revalidate=300` |
 | `/launches`, `/launches/timeline` | `public, max-age=300, stale-while-revalidate=1800` |
 | `/launches/:slug`, `/pads/:slug` | `public, max-age=300, stale-while-revalidate=3600` |
-| `/providers`, `/providers/:slug`, `/pads`, `/analytics/*` | `public, max-age=1800, stale-while-revalidate=86400` |
-| `/facets` | `public, max-age=86400` |
+| `/providers`, `/providers/:slug`, `/pads`, `/analytics/*` | `public, max-age=300, stale-while-revalidate=1800` |
+| `/facets` | `public, max-age=3600` |
 | `/meta/sync` | `no-store` |
 
-As rotas quentes ganham 60 s não porque o dado muda mais rápido, mas porque o herói é o único
-lugar onde um `net` velho é visível. Analytics tolera 30 min porque dado histórico muda uma vez
-por dia.
+Rotas quentes têm TTL de 60 s; agregados têm 300 s para refletir os passes reais do sync sem
+gasto externo por visitante. Facets refletem a base em até uma hora. O cliente respeita estes TTLs.
 
 `Vary: Accept-Encoding` apenas — sem auth, sem locale na API.

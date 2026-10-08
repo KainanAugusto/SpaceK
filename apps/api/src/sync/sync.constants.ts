@@ -22,9 +22,7 @@ export const STALE_LOCK_TIMEOUT_MS = 2 * 60 * 60 * 1_000; // 2h
 export const DELTA_MAX_PAGES = 5;
 
 // --- dimensions ---------------------------------------------------------
-export const LAUNCHER_CONFIGURATIONS_MAX_PAGES = 6; // 532 registros / 100
 export const AGENCIES_PAGE_LIMIT = 50; // medido: 350 agências
-export const AGENCIES_MAX_PAGES = 7;
 
 // --- reconcile ------------------------------------------------------------
 /** Drift tolerado antes de soar alarme — corpus pequeno, tolerância zero. */

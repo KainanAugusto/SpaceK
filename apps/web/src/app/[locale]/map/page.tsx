@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Globe2 } from "lucide-react";
+import { PageIntro } from "@/components/shell/PageIntro";
 import { Empty } from "@/components/states/Empty";
-import { StaleBanner } from "@/components/data-health/StaleBanner";
+import { SourceNotice } from "@/components/data-health/SourceNotice";
 import { SampleDeclaration } from "@/components/data-health/SampleDeclaration";
 import { MapFilters } from "@/components/map/MapFilters";
 import { LaunchMap } from "@/components/map/LaunchMap";
@@ -36,9 +38,9 @@ export default async function MapPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <StaleBanner meta={pads.meta} />
+      <SourceNotice meta={pads.meta} />
 
-      <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+      <PageIntro description={t("description")} icon={<Globe2 className="size-6" />} title={t("title")} />
       <SampleDeclaration meta={pads.meta} />
 
       <MapFilters facets={facets} filters={filters} locale={locale} />

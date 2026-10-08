@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { PrismaService } from "../prisma/prisma.service";
 import { RateLimiterService } from "../spacedevs/rate-limiter.service";
 import { SpaceDevsClient } from "../spacedevs/spacedevs.client";
@@ -62,6 +62,38 @@ describe("DimensionsService — preenche os contadores que só mode=detailed tra
   it("página única (next=null) -> exatamente 2 requests (1 por endpoint), não pede mais", async () => {
     const result = await service_run();
     expect(result.requestCount).toBe(2);
+  });
+
+  it("exhausts pages beyond the previously measured dataset sizes", async () => {
+    function pages(fixturePath: string, totalPages: number): unknown[] {
+      const page = loadFixture(fixturePath) as Record<string, unknown>;
+      const results = page.results as unknown[];
+      return Array.from({ length: totalPages }, (_, index) => ({
+        ...page,
+        results: results.slice(0, 1),
+        next: index === totalPages - 1 ? null : page.next,
+      }));
+    }
+
+    const transport = new FixtureTransport({
+      "launcher_configurations/": pages("real/launcher-configurations-page-0.json", 7),
+      "agencies/": pages("real/agencies-page-0.json", 8),
+    });
+    const client = new SpaceDevsClient(transport, new RateLimiterService(prisma));
+    const rocketPages = vi.spyOn(client, "listLauncherConfigurations");
+    const agencyPages = vi.spyOn(client, "listAgencies");
+    const service = new DimensionsService(client, new DimensionsRepository(prisma), new SyncRunService(prisma));
+
+    const result = await service.run();
+    expect(result).toEqual({ rocketConfigsUpserted: 7, providersUpserted: 8, requestCount: 15 });
+    expect(rocketPages).toHaveBeenLastCalledWith({ offset: 600 }, "dimensions");
+    expect(agencyPages).toHaveBeenLastCalledWith({ limit: 50, offset: 350 }, "dimensions");
+    expect(await prisma.syncRun.findFirstOrThrow({ where: { lane: "dimensions" } })).toMatchObject({
+      status: "success",
+      requestCount: 15,
+      pagesFetched: 15,
+      rowsUpserted: 15,
+    });
   });
 
   async function service_run() {

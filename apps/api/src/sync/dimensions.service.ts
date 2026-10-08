@@ -7,10 +7,8 @@ import { SpaceDevsClient } from "../spacedevs/spacedevs.client";
 import { DimensionsRepository } from "./dimensions.repository";
 import { SyncRunService } from "./sync-run.service";
 import {
-  AGENCIES_MAX_PAGES,
   AGENCIES_PAGE_LIMIT,
   BACKFILL_PAGE_LIMIT,
-  LAUNCHER_CONFIGURATIONS_MAX_PAGES,
 } from "./sync.constants";
 
 const LANE = "dimensions" as const;
@@ -22,10 +20,9 @@ export interface DimensionsRunResult {
 }
 
 /**
- * `/launcher_configurations/?mode=detailed` (6 páginas) e
- * `/agencies/?mode=detailed` (7 páginas) — só `mode=detailed` traz os
- * contadores da LL2. Semanal: muda devagar, e ~13 requests é generoso para
- * essa cadência. Ver docs/05.
+ * Detailed counters require both dimension endpoints. Follow pagination to
+ * exhaustion: measured dataset sizes are not permanent page limits. The
+ * ledger can pause this weekly pass across hours without resetting offsets.
  */
 @Injectable()
 export class DimensionsService {
@@ -45,9 +42,9 @@ export class DimensionsService {
     let providersUpserted = 0;
 
     try {
-      for (let pageIndex = 0; pageIndex < LAUNCHER_CONFIGURATIONS_MAX_PAGES; pageIndex++) {
+      for (let offset = 0; ; offset += BACKFILL_PAGE_LIMIT) {
         const page = await this.spaceDevsClient.listLauncherConfigurations(
-          { offset: pageIndex * BACKFILL_PAGE_LIMIT },
+          { offset },
           LANE,
         );
         requestCount++;
@@ -57,12 +54,18 @@ export class DimensionsService {
           rocketConfigsUpserted++;
         }
 
+        await this.syncRunService.updateProgress(run.id, {
+          requestCount,
+          pagesFetched: requestCount,
+          rowsUpserted: rocketConfigsUpserted + providersUpserted,
+        });
+
         if (page.next === null) break;
       }
 
-      for (let pageIndex = 0; pageIndex < AGENCIES_MAX_PAGES; pageIndex++) {
+      for (let offset = 0; ; offset += AGENCIES_PAGE_LIMIT) {
         const page = await this.spaceDevsClient.listAgencies(
-          { limit: AGENCIES_PAGE_LIMIT, offset: pageIndex * AGENCIES_PAGE_LIMIT },
+          { limit: AGENCIES_PAGE_LIMIT, offset },
           LANE,
         );
         requestCount++;
@@ -71,6 +74,12 @@ export class DimensionsService {
           await this.repository.upsertProvider(mapAgencyDetailed(item));
           providersUpserted++;
         }
+
+        await this.syncRunService.updateProgress(run.id, {
+          requestCount,
+          pagesFetched: requestCount,
+          rowsUpserted: rocketConfigsUpserted + providersUpserted,
+        });
 
         if (page.next === null) break;
       }

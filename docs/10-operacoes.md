@@ -78,7 +78,10 @@ manutenção; não rodar duas CLIs em paralelo. Após sucesso, ativar o cron com
 e recriar somente API. O cron padrão permanece limitado a cinco páginas por passe delta.
 
 Leituras nunca esperam upstream nem orçamento. Se a fonte falhar, as páginas continuam disponíveis
-com `staleness` e `contractHealth` visíveis. Esse aviso não deve ser escondido na vitrine.
+com a última base válida e a data precisa da sincronização. `staleness`, `contractHealth` e
+breaker ficam no endpoint operacional `/meta/sync`; não há alerta de atraso no produto.
+
+Usar `LL2_HOURLY_RESERVE=4` com o cron de 15 minutos. O limite total continua 15/h.
 
 ## Backup e restauração verificada
 

@@ -16,8 +16,8 @@ export interface CategoryBreakdownItem {
  * arco-íris ilegível; uma lista rotulada é honesta e acessível sem legenda
  * separada (regra de dataviz "legenda sempre por extenso ao lado do dado").
  *
- * Cor NUNCA varia por categoria — as únicas 4 cores cromáticas do produto são
- * os estados de resultado (design.md). Toda barra é neutra; só a fatia
+ * Categories share the brand scale; outcomes keep their own result colors.
+ * Only the missing-data slice
  * `unknown` (BR-11, só faz sentido pra órbita) ganha o tratamento hachurado
  * em `status-unknown`.
  */
@@ -82,7 +82,7 @@ function CategoryRow({
       </span>
       <div aria-hidden className="col-span-2 row-start-2 h-2 overflow-hidden rounded-full bg-foreground/10 sm:col-span-1 sm:col-start-2 sm:row-start-1">
         <div
-          className={cn("h-full rounded-full", !row.isUnknown && "bg-foreground/70")}
+          className={cn("h-full rounded-full", !row.isUnknown && "bg-primary/75")}
           style={{ width: `${widthPct}%`, ...(row.isUnknown ? UNKNOWN_HATCH : {}) }}
         />
       </div>

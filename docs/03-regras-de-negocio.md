@@ -439,9 +439,9 @@ Se cada componente derivasse por conta, um lançamento de precisão anual acabar
 segundos num canto da tela e mostrando intervalo em outro. Uma implementação só.
 
 **Consumidores:**
-- O contador tica **no cliente**, a partir do `net` armazenado, e o bloco exibe `atualizado há Xh`
-  a partir de `llLastUpdated`. Ticar não pode insinuar que o `net` é fresco — com 15 requests/hora
-  ele tem até uma hora de idade.
+- O contador tica **no cliente**, a partir do `net` armazenado. O bloco declara a data UTC do
+  registro na fonte (`llLastUpdated`), distinta da sincronização local. A janela próxima é
+  consultada a cada 15 minutos; o relógio não insinua precisão nem consulta externa a cada tick.
 - `net` passa com a página aberta → o contador para em `T− 00:00:00` e troca para `Janela aberta`.
   **Nunca conta negativo.**
 - A timeline "This Week in Space" inclui, no lado futuro, **somente tier ≤ `day`**. Um lançamento
@@ -588,7 +588,11 @@ meta: {
 E a UI exibe, **visível, não em tooltip**:
 
 > 7.964 lançamentos, 1957–2026. Rankings de empresa cobrem os últimos 10 anos.
-> Dado atualizado há 42 min.
+> Sincronizado em 08 out. 2026, 10:15 UTC.
+
+Por decisão do produto em 2026-10-08, frescor operacional permanece em `/meta/sync`; a interface
+de consulta não exibe banners de dado atrasado. A data exata é visível e só muda após um upsert
+real bem-sucedido. Dados de mirror e fixtures continuam identificados explicitamente.
 
 **Limiares de frescor:** `fresh` < 2 h · `stale` 2–24 h · `critical` > 24 h desde o último upsert
 bem-sucedido.

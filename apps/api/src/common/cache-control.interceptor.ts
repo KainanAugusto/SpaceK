@@ -29,7 +29,7 @@ export const CACHE_HOT = new CacheControlInterceptor("public, max-age=60, stale-
 export const CACHE_LIST = new CacheControlInterceptor("public, max-age=300, stale-while-revalidate=1800");
 export const CACHE_DETAIL = new CacheControlInterceptor("public, max-age=300, stale-while-revalidate=3600");
 export const CACHE_AGGREGATE = new CacheControlInterceptor(
-  "public, max-age=1800, stale-while-revalidate=86400",
+  "public, max-age=300, stale-while-revalidate=1800",
 );
-export const CACHE_FACETS = new CacheControlInterceptor("public, max-age=86400");
+export const CACHE_FACETS = new CacheControlInterceptor("public, max-age=3600");
 export const CACHE_NONE = new CacheControlInterceptor("no-store");

@@ -56,7 +56,7 @@ Monólito modular, dois deployables, instância única.
 | `<módulo>/rules/` | Funções puras: entrada → saída. Toda fórmula de `03-regras-de-negocio.md`. Um arquivo por ID de regra. |
 | `<módulo>/repository.ts` | SQL. Agregação com `$queryRaw`, CRUD com Prisma. Devolve contagens, nunca métricas calculadas. |
 | `<módulo>/service.ts` | Compõe repository + rules. É onde o número derivado nasce. |
-| `meta/` | Frescor, orçamento consumido, cobertura, saúde do contrato. Alimenta o banner de dado velho na UI. |
+| `meta/` | Frescor, orçamento consumido, cobertura e contrato para operação; a UI declara amostra e data UTC. |
 | `common/` | Filtro RFC 7807, interceptors de cache e ETag, pipe de validação Zod. |
 
 ## Regras de dependência
@@ -112,7 +112,7 @@ ausência é a expressão em API de toda a política de degradação.
 | Situação | Comportamento |
 |---|---|
 | LL2 fora por horas | Site funciona inteiro. `SyncRun` registra `FAILED`. `/meta/sync` reporta `staleness` |
-| LL2 fora por um dia | Idem, e a UI exibe o banner de dado velho (`STALE` → `CRITICAL`) |
+| LL2 fora por um dia | Idem; data UTC segue verdadeira e `/meta/sync` informa `CRITICAL` |
 | LL2 mudou o contrato | Zod rejeita, `contractHealth: 'DEGRADED'`, a lane falha, **nada é gravado pela metade** |
 | Orçamento esgotado | O limiter **espera**; não falha, não estoura o teto |
 | `429` recebido | Respeita `Retry-After`, registra no ledger, abre o breaker após 3 falhas seguidas |

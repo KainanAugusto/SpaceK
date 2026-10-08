@@ -5,6 +5,8 @@ import { countDataHealth } from "../common/data-health.util";
 import { getLastSuccessfulUpsertAt } from "../common/last-successful-sync.util";
 import { computeCoverage, type Coverage } from "./rules/coverage";
 import { classifyStaleness, type Staleness } from "./rules/staleness";
+import { RateLimiterService } from "../spacedevs/rate-limiter.service";
+import { getHourlyLimit, getHourlyReserve } from "../spacedevs/spacedevs.constants";
 
 const LANES: SyncLane[] = [
   "backfill",
@@ -68,11 +70,14 @@ export interface MetaSyncReport {
 
 @Injectable()
 export class MetaService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly rateLimiter: RateLimiterService,
+  ) {}
 
   async getSyncReport(now: Date = new Date()): Promise<MetaSyncReport> {
-    const hourlyLimit = Number(process.env.LL2_HOURLY_LIMIT ?? 15);
-    const hourlyReserve = Number(process.env.LL2_HOURLY_RESERVE ?? 3);
+    const hourlyLimit = getHourlyLimit();
+    const hourlyReserve = getHourlyReserve();
     const dataSource = this.readDataSource();
 
     const oneHourAgo = new Date(now.getTime() - 3_600_000);
@@ -103,7 +108,7 @@ export class MetaService {
         usedLastHour,
         remaining,
         nextSlotAt: remaining > 0 ? null : await this.nextSlotAt(oneHourAgo),
-        breakerOpenUntil: null,
+        breakerOpenUntil: this.rateLimiter.breakerOpenUntil()?.toISOString() ?? null,
       },
       backfill: {
         windowIndex: backfillCursor?.windowIndex ?? null,

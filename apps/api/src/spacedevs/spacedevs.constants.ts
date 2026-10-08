@@ -34,7 +34,7 @@ export function getHourlyReserve(): number {
     .int()
     .min(0)
     .max(getHourlyLimit() - 1)
-    .parse(process.env.LL2_HOURLY_RESERVE ?? 3);
+    .parse(process.env.LL2_HOURLY_RESERVE ?? Math.min(4, getHourlyLimit() - 1));
 }
 
 export function getBaseUrl(): string {

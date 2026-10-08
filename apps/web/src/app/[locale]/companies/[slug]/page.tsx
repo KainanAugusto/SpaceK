@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { StaleBanner } from "@/components/data-health/StaleBanner";
+import { SourceNotice } from "@/components/data-health/SourceNotice";
 import { CadenceStat } from "@/components/companies/CadenceStat";
 import { MomentumIndicator } from "@/components/companies/MomentumIndicator";
 import { ReliabilityAudit } from "@/components/companies/ReliabilityAudit";
@@ -45,12 +45,12 @@ export default async function ProviderDetailPage({
 
   return (
     <div className="flex flex-col gap-8">
-      <StaleBanner meta={detail.meta} />
+      <SourceNotice meta={detail.meta} />
 
-      <header className="flex flex-col gap-3">
+      <header className="intro-shell flex flex-col gap-3">
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <div className="min-w-0">
-            <h1 className="break-words font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h1 className="display-gradient break-words font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               {provider.name}
             </h1>
             <p className="text-sm text-muted-foreground">
@@ -75,7 +75,7 @@ export default async function ProviderDetailPage({
         ) : null}
       </header>
 
-      <section className="flex flex-wrap items-center gap-6 rounded-lg border border-border p-4">
+      <section className="spacek-panel flex flex-wrap items-center gap-6 p-4">
         <span className="text-sm text-muted-foreground">
           {t("activity.flown", { count: stats.decidedTotal })}
           {stats.pendingCount > 0 ? <> · {t("activity.planned", { count: stats.pendingCount })}</> : null}

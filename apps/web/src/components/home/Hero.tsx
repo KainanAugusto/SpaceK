@@ -50,7 +50,7 @@ export function Hero({
   ].filter((chip): chip is string => Boolean(chip));
 
   return (
-    <section id="upcoming" className="relative isolate overflow-hidden rounded-lg border border-border">
+    <section id="upcoming" className="mission-panel relative isolate overflow-hidden">
       {launch.image ? (
         <Parallax className="absolute inset-0 -z-10">
           <Image
@@ -71,7 +71,7 @@ export function Hero({
           {heroStep === 0 ? (
             <StatusPip status="in_flight" />
           ) : (
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="rounded-full border border-primary/30 bg-background/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
               {eyebrow}
             </p>
           )}
@@ -104,7 +104,7 @@ export function Hero({
         )}
 
         <div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             <Link className="hover:underline focus-visible:underline" href={`/launches/${launch.slug}`}>{launch.name}</Link>
           </h2>
           {launch.missionName && launch.missionName !== launch.name ? (

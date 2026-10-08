@@ -5,7 +5,7 @@ import type { ResponseMeta } from "@/lib/api/types";
 /**
  * BR-13 — declaração de amostra. **Visível, não em tooltip.** É o que
  * transforma "7.964 lançamentos" de número solto em afirmação auditável:
- * o tamanho do corpus, o recorte temporal, e a idade do dado, juntos.
+ * corpus size, temporal scope and precise synchronization timestamp.
  *
  * `includeProviderWindow` só onde há ranking de operador na tela — repetir o
  * aviso da janela de 10 anos numa página que não ranqueia ninguém é ruído.
@@ -33,7 +33,7 @@ export function SampleDeclaration({
         : null}{" "}
       {includeProviderWindow ? t("providerWindow") : null}{" "}
       {meta.lastSyncedAt
-        ? t("freshness", { age: format.relativeTime(new Date(meta.lastSyncedAt)) })
+        ? t("freshness", { date: format.dateTime(new Date(meta.lastSyncedAt), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) })
         : null}{" "}
       {/* Cobertura parcial é fato do produto enquanto o backfill não fecha —
           esconder isso seria afirmar um corpus que não temos. */}

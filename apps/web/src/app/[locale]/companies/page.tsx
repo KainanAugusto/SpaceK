@@ -1,6 +1,8 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { StaleBanner } from "@/components/data-health/StaleBanner";
+import { Building2 } from "lucide-react";
+import { PageIntro } from "@/components/shell/PageIntro";
+import { SourceNotice } from "@/components/data-health/SourceNotice";
 import { SampleDeclaration } from "@/components/data-health/SampleDeclaration";
 import { Empty } from "@/components/states/Empty";
 import { CompanyFilters } from "@/components/companies/CompanyFilters";
@@ -38,9 +40,9 @@ export default async function CompaniesPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <StaleBanner meta={providers.meta} />
+      <SourceNotice meta={providers.meta} />
 
-      <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+      <PageIntro description={t("description")} icon={<Building2 className="size-6" />} title={t("title")} />
 
       <SampleDeclaration includeProviderWindow meta={providers.meta} />
       <GlobalRateNote globalSuccessRate={providers.globalSuccessRate} />

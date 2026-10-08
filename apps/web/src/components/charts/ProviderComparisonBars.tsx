@@ -61,7 +61,7 @@ function ScoredRow({ item }: { item: ProviderComparisonItem }) {
         {item.name}
       </span>
       <div aria-hidden className="col-span-2 row-start-2 h-2 overflow-hidden rounded-full bg-foreground/10 sm:col-span-1 sm:col-start-2 sm:row-start-1">
-        <div className="h-full rounded-full bg-foreground/70" style={{ width: `${reliability}%` }} />
+        <div className="h-full rounded-full bg-primary/75" style={{ width: `${reliability}%` }} />
       </div>
       <span className="tabular col-start-2 row-start-1 text-right text-xs text-muted-foreground sm:col-start-3">
         {format.number(item.successCount, "integer")}/{format.number(item.decidedTotal, "integer")} · {format.number(reliability / 100, "percentOneDecimal")}

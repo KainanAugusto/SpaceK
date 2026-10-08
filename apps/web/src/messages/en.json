@@ -49,14 +49,6 @@
     "updating": "Updating results…"
   },
   "dataHealth": {
-    "stale": {
-      "title": "Data is behind",
-      "body": "Last successful sync {age}. The Launch Library 2 budget is 15 requests per hour, so figures may lag."
-    },
-    "critical": {
-      "title": "Data is more than a day old",
-      "body": "Last successful sync {age}. Upcoming launches in particular may be wrong."
-    },
     "source": {
       "devMirror": "Showing data from the development mirror, not production.",
       "fixtures": "Showing fixture data, not live data."
@@ -64,7 +56,7 @@
     "sample": {
       "coverage": "{count, number} launches, {from}–{to}.",
       "providerWindow": "Company rankings cover the last 10 years.",
-      "freshness": "Data updated {age}.",
+      "freshness": "Synced {date} UTC.",
       "incomplete": "The archive is still being backfilled — coverage is partial."
     },
     "scope": {
@@ -123,7 +115,7 @@
     "half": "H{h} {year}",
     "yearTbd": "{year} (TBD)",
     "unknown": "Date to be determined",
-    "updated": "Data updated {age}"
+    "updated": "Source record: {date} UTC"
   },
   "home": {
     "hero": {
@@ -182,6 +174,7 @@
   },
   "launches": {
     "title": "Launches",
+    "description": "Explore real missions, connect operators to vehicles and filter the archive with the precision each launch actually has.",
     "filters": {
       "any": "Any",
       "clear": "Clear filters",
@@ -242,6 +235,7 @@
   },
   "companies": {
     "title": "Companies",
+    "description": "Compare activity, cadence and reliability using real flight outcomes, with the sample and the scoring evidence in view.",
     "totalResults": "{count, number} companies",
     "momentumLabel": "Momentum {value}",
     "insufficientHistory": "Not enough flights",
@@ -320,6 +314,7 @@
   },
   "analytics": {
     "title": "Analytics",
+    "description": "Trace the pace of spaceflight through years, destinations and operators. Every view is scoped to your filters.",
     "filters": {
       "any": "Any",
       "clear": "Clear filters",
@@ -380,6 +375,7 @@
   },
   "map": {
     "title": "Launch Map",
+    "description": "Explore the geography of spaceflight. Select a launch site to connect its location, activity and flight history.",
     "svgTitle": "World map of launch sites",
     "markerLabel": "{name} — {count, number} launches",
     "omitted": "{count, number} launch sites without published coordinates aren't shown on the map.",

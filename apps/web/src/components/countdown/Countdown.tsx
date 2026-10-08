@@ -63,7 +63,7 @@ export function Countdown({
     return () => clearInterval(id);
   }, [ticking, effectiveMode]);
 
-  const age = format.relativeTime(new Date(llLastUpdated), new Date(nowMs));
+  const sourceUpdatedAt = format.dateTime(new Date(llLastUpdated), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
 
   let valueNode: React.ReactNode;
   let windowNode: React.ReactNode = null;
@@ -99,7 +99,7 @@ export function Countdown({
 
   return (
     <div className={className}>
-      {/* `valueNode` e `age` dependem de `nowMs` (Date.now()) — o servidor e o
+      {/* `valueNode` depends on the clock — server render and hydration may
           instante de hidratação no cliente nunca batem no segundo. Isto é
           exatamente o caso que o React documenta para `suppressHydrationWarning`
           (relógio/data): a divergência é esperada, não um bug de renderização. */}
@@ -113,7 +113,7 @@ export function Countdown({
         <p className="tabular mt-1 text-sm text-muted-foreground">{windowNode}</p>
       ) : null}
       <p className="mt-2 text-xs text-muted-foreground" suppressHydrationWarning>
-        {t("updated", { age })}
+        {t("updated", { date: sourceUpdatedAt })}
       </p>
     </div>
   );

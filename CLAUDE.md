@@ -132,6 +132,8 @@ Isso não é detalhe de infra — é a restrição que determina a arquitetura d
 - O limiter é um **ledger persistido** (tabela `api_requests`), não um contador em memória. Um
   contador em memória reseta no restart e fura o orçamento sem ninguém perceber.
 - `GET /meta/sync` expõe o orçamento consumido. É a prova auditável de que o teto é respeitado.
+- `upcoming_near` roda a cada 15 minutos. Quatro slots/h são reservados no limiter para essa lane;
+  volume espera sem bloquear leitura. Frescor operacional fica em `/meta/sync`, sem banner público.
 - Backfill completo = ~93 requests ≈ 6 h. Roda **uma vez**, é retomável, e é idempotente.
 
 Detalhe e aritmética em `docs/05-pipeline-de-dados.md`.

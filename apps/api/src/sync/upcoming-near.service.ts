@@ -7,10 +7,9 @@ import { SyncRunService } from "./sync-run.service";
 const LANE = "upcoming_near" as const;
 
 /**
- * 1 request por hora: `/launches/upcoming/?limit=100&mode=normal`. Os ~100
- * mais próximos são os que mudam constantemente (status tbd->go, net
- * remarcado) — é o que garante que o `net` do herói (BR-09) nunca passa de
- * uma hora de idade. Ver docs/05.
+ * One request every 15 minutes for the nearest 100 launches. Schedule and
+ * status changes reach the hero on this cadence without involving browser
+ * requests in ingestion (BR-09). See docs/05.
  */
 @Injectable()
 export class UpcomingNearService {
