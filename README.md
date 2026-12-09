@@ -11,7 +11,7 @@ Launch Library 2 → NestJS → PostgreSQL → pure rule functions → analytics
 
 > **Status:** production release prepared, including the interactive launch map, EN/PT interface,
 > read API, isolated database, container hardening, and backup/restore tooling.
-> Public demo: https://kainan.site/portfolio/spacek/.
+> Public demo: https://kainan.site/portfolio/spacek/en
 > See [`docs/07-roadmap.md`](docs/07-roadmap.md).
 
 ## What makes it different
