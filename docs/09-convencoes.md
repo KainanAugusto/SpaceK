@@ -188,7 +188,7 @@ Escopos: `api`, `web`, `db`, `docs`, `infra`.
 **Mudança de regra de negócio e o documento correspondente vão no mesmo commit.** Código e `docs/`
 divergindo é o modo de falha mais caro deste projeto — é o que faz o próximo agente implementar em
 cima de especificação errada. A lista do que exige doc junto está em
-[`../CLAUDE.md`](../CLAUDE.md#o-que-exige-atualizar-documentação-junto).
+[`README.md`](README.md).
 
 ## Migrations
 

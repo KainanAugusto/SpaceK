@@ -25,7 +25,7 @@ Workspace pnpm · `apps/api` + `apps/web` esqueleto · `tsconfig.base.json` · e
 SQL cru de [`02`](02-modelo-de-dados.md) · Swagger em `/api/docs` · filtro RFC 7807 ·
 `GET /meta/sync` respondendo honestamente sobre banco vazio.
 
-**E os 11 documentos + `CLAUDE.md` + `AGENTS.md` + `design.md` placeholder + os 10 ADRs.**
+**E os 11 documentos + `design.md` placeholder + os 10 ADRs.**
 
 *Visível:* Swagger abre, e `/meta/sync` devolve
 `{ coverage: { launchCount: 0, isComplete: false }, freshness: { staleness: 'critical' } }`.
@@ -239,7 +239,7 @@ README em EN com screenshots.
 `LaunchFilters`/`AnalyticsFilters`. Cada pad é um `<circle role="button" tabIndex={0}>` focável —
 `onFocus`/`onClick`/`Enter`/`Espaço` selecionam e atualizam um painel de detalhe (lançamentos,
 último/próximo lançamento, operador mais ativo); anel de foco visível nos dois temas. Estilo do
-mapa documentado em [`design.md`](../design.md#mapa-fase-8) (nenhuma seção existia antes desta
+mapa documentado em [`design.md`](design.md) (nenhuma seção existia antes desta
 fase). `omittedWithoutCoordinates` (`BR-11`) é exibido sempre que > 0, **independente** de o
 recorte filtrado ter algum pad com coordenada — um filtro pode bater só em sítios sem coordenada,
 e isso não pode desaparecer. Verificado ao vivo: filtro, estado vazio (`year=1957&countryCode=AU`),

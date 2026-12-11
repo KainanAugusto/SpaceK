@@ -15,3 +15,11 @@ backups/
 # symlink para o .env da raiz (fonte única)
 apps/*/.env
 *.log
+
+# AI-agent instructions, prompts and working logs (kept locally, not tracked)
+/CLAUDE.md
+/AGENTS.md
+/stitch-prompt-home.md
+/CHECKLIST.md
+apps/web/AGENTS.md
+apps/web/CLAUDE.md

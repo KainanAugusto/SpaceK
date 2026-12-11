@@ -7,7 +7,7 @@
  * ausente de verdade. Ver globals.css, ".motion-scroll-progress".
  *
  * Uso: Analytics, Mission detail — páginas longas o bastante para o
- * progresso significar algo (design.md, "Padrões de componente").
+ * progresso significar algo (docs/design.md, "Padrões de componente").
  */
 export function ScrollProgress() {
   return <div aria-hidden className="motion-scroll-progress" />;

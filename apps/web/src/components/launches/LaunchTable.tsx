@@ -7,7 +7,7 @@ import { formatCountry } from "@/lib/format/country";
 import type { LaunchListItem } from "@/lib/api/types";
 
 /**
- * 360–767 px vira lista de cards (design.md, "Grid e layout"); ambas as
+ * 360–767 px vira lista de cards (docs/design.md, "Grid e layout"); ambas as
  * árvores ficam no DOM e a visibilidade troca por CSS — sem duplicar
  * request, sem JS extra para decidir layout.
  */

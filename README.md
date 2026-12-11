@@ -88,7 +88,7 @@ Docs are in Portuguese; code, identifiers and commits are in English.
 
 | Doc | Covers |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | Working contract. Read before changing anything |
+| [`docs/design.md`](docs/design.md) | Visual system: palette, typography, surfaces |
 | [`docs/00-produto.md`](docs/00-produto.md) | Product thesis, scope, non-goals |
 | [`docs/01-arquitetura.md`](docs/01-arquitetura.md) | Components, dependency rules, degradation |
 | [`docs/02-modelo-de-dados.md`](docs/02-modelo-de-dados.md) | Schema, indexes, what is not stored |

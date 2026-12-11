@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
- * Navy / mint identity, with independent result tokens. See design.md.
+ * Navy / mint identity, with independent result tokens. See docs/design.md.
  * ------------------------------------------------------------------------- */
 
 :root {
@@ -39,7 +39,7 @@
   /* Dado ausente (BR-11). Nunca é uma cor de valor — é hachura/vazio. */
   --status-unknown: oklch(0.55 0.01 250);
 
-  /* Nível 2 de elevação (modal, popover) — design.md, "Elevação". Nível 1
+  /* Nível 2 de elevação (modal, popover) — docs/design.md, "Elevação". Nível 1
    * usa --border normal; só sobreposição por cima de painel ganha a borda
    * mais forte. Nunca box-shadow. */
   --border-strong: oklch(0 0 0 / 20%);
@@ -78,7 +78,7 @@
 }
 
 @theme inline {
-  /* Escala de raio em 5 degraus explícitos (design.md, "Raio") — teoria-
+  /* Escala de raio em 5 degraus explícitos (docs/design.md, "Raio") — teoria-
    * independente: não muda entre claro/escuro, então vive só aqui, nunca em
    * `:root`/`.dark` (declarar nos dois lugares seria autorreferência —
    * mesmo erro que já aconteceu com as fontes, ver `lib/fonts.ts`). */
@@ -147,7 +147,7 @@
 
   /* Painel denso em número: JetBrains Mono é monoespaçada por construção —
    * nenhum dígito troca de largura ao mudar, o que evita a coluna "dançar" a
-   * cada tick do contador. design.md, "Tipografia". */
+   * cada tick do contador. docs/design.md, "Tipografia". */
   .tabular {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;

@@ -1,9 +1,9 @@
 import type { LaunchStatus } from "@/lib/api/types";
 
 /**
- * design.md, "Estado do domínio": as únicas quatro cores cromáticas do
+ * docs/design.md, "Estado do domínio": as únicas quatro cores cromáticas do
  * produto. `go`/`tbd`/`tbc`/`hold` ainda não são resultado — todos caem em
- * `pending`. `in_flight` não tem cor própria (design.md, "Pendente de decisão
+ * `pending`. `in_flight` não tem cor própria (docs/design.md, "Pendente de decisão
  * do dono") — é texto puro, tratado à parte pelos consumidores.
  */
 export type StatusColorKind = "success" | "partial" | "failure" | "pending" | "none";

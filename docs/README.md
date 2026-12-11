@@ -22,7 +22,7 @@ Documentação do sistema, em PT-BR. Código e identificadores em EN.
 | 09 | [`09-convencoes.md`](09-convencoes.md) | Nomenclatura, TypeScript, testes, commits |
 | 10 | [`10-operacoes.md`](10-operacoes.md) | Subir local, deploy em VPS, backup |
 
-[`../design.md`](../design.md) é o sistema visual e é **mantido pelo dono do projeto**. Não
+[`design.md`](design.md) é o sistema visual e é **mantido pelo dono do projeto** (em inglês). Não
 escrever conteúdo visual nele.
 
 ## ADRs
@@ -45,7 +45,7 @@ Convenções de ADR em [`adr/README.md`](adr/README.md).
 ## Manutenção
 
 Mudança de código sem o documento correspondente no mesmo commit é o modo de falha mais caro
-deste projeto. A tabela normativa está em [`../CLAUDE.md`](../CLAUDE.md#o-que-exige-atualizar-documentação-junto).
+deste projeto. A tabela normativa está logo abaixo.
 
 | Mudou | Atualize junto |
 |---|---|

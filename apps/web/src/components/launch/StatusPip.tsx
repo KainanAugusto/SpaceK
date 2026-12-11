@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import type { LaunchStatus } from "@/lib/api/types";
 
 /**
- * design.md, "Padrões de componente": pip circular de 8px na cor do estado,
+ * docs/design.md, "Padrões de componente": pip circular de 8px na cor do estado,
  * NUNCA sozinho — sempre com o rótulo por extenso ao lado (regra 7 de
  * honestidade de dataviz, docs/06-frontend.md). `in_flight` não tem cor
  * própria: pulso monocromático, não uma quinta cor.

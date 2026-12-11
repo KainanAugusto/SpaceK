@@ -8,7 +8,7 @@ Query — a API já entrega `ETag` e `Cache-Control`, e o estado de filtro vive 
 ([ADR 0012](adr/0012-leitura-server-first-sem-tanstack-query.md)).
 
 Este documento cobre **estrutura, estados e honestidade de dado**. Estética — paleta, tipografia,
-escala, grid — vive em [`../design.md`](../design.md) e é mantida pelo dono do projeto.
+escala, grid — vive em [`design.md`](design.md) e é mantida pelo dono do projeto.
 
 ## Tipos vêm do contrato, sempre
 
